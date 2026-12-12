@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dũng_Factures_d’achats_taxis</title>
+<meta name="claude:search" content="Application mobile pour archiver ses factures: on photographie un justificatif avec la caméra de l’iPhone, on saisit fournisseur, date, montant et catégorie, puis on retrouve tout dans une liste avec total et export CSV. Les données restent sur l’appareil. Ressemble à un classeur de notes de frais ou un scanner de reçus.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f4fd8">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADGElEQVR4nO3bS27cOBRA0aTR+0hmvZxkqb2cZNZL6YEAoxD4Gv6USnz0OWOBIFTXFItWff3249cXeM5fV0+AdYmDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIP199QRe8t+//1w9hUf4/vP31VN4npWDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEhL/27lTZb99cetWb/E2SGOEVkcjqlOScRjhTQ+jkHLxpMpcx4fB+cRB2l8HFM2d7emzHl8HJxnh6+yxx/iiF3elDXjsEMch1n3fQSPFZI4SOIgiYMkDpI4SOIgiYO0zyGYE9K72yGOEVkcvAnGJsbHMWjZeDJlzuPj4DziII2PY8rm7taUOY+Pg/Ps8FXWm2An2SGOw6z7PoLHCkkcJHGQxEESB0kcJHGQxEHa5xDMCend7RDHiCwO3gRjE+PjGLRsPJky5/FxcB5xkMbHMWVzd2vKnMfHwXl2+CrrTbCT7BDHYdZ9H8FjhSQOkjhI4iCJgyQOkjhI4iDtcwj2sBPSz3PatkMcDz44n/U210d4rJDGx3HV/9tG/J/vg8bHwXnEQRofx1UbQxtSPrUdvso++E2wz7BmHHaI4/B5PrOH8VghiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIg7RPH95+/7/Wm4GrjXGWTOJ4+ho9/HscI64xzoa/ffvy6eg7pNa+F1t1/xyulzw71gHGWDWj2yvHCbX3rHa/rrxpnBVPjeM0O4/Wfx8tXPn6cRcyL400bz9dcudo16xgWxztu7mqrwqA+xmxIP35P/9gSvnvAu4+zbC4zVo673L7bQT4y4BnjrGn1OO54tPVlvTOMxftY+rHCtVZfObiQOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEj/A1KSr3T6mcmeAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADGElEQVR4nO3bS27cOBRA0aTR+0hmvZxkqb2cZNZL6YEAoxD4Gv6USnz0OWOBIFTXFItWff3249cXeM5fV0+AdYmDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIP199QRe8t+//1w9hUf4/vP31VN4npWDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEhL/27lTZb99cetWb/E2SGOEVkcjqlOScRjhTQ+jkHLxpMpcx4fB+cRB2l8HFM2d7emzHl8HJxnh6+yxx/iiF3elDXjsEMch1n3fQSPFZI4SOIgiYMkDpI4SOIgiYO0zyGYE9K72yGOEVkcvAnGJsbHMWjZeDJlzuPj4DziII2PY8rm7taUOY+Pg/Ps8FXWm2An2SGOw6z7PoLHCkkcJHGQxEESB0kcJHGQxEHa5xDMCend7RDHiCwO3gRjE+PjGLRsPJky5/FxcB5xkMbHMWVzd2vKnMfHwXl2+CrrTbCT7BDHYdZ9H8FjhSQOkjhI4iCJgyQOkjhI4iDtcwj2sBPSz3PatkMcDz44n/U210d4rJDGx3HV/9tG/J/vg8bHwXnEQRofx1UbQxtSPrUdvso++E2wz7BmHHaI4/B5PrOH8VghiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIg7RPH95+/7/Wm4GrjXGWTOJ4+ho9/HscI64xzoa/ffvy6eg7pNa+F1t1/xyulzw71gHGWDWj2yvHCbX3rHa/rrxpnBVPjeM0O4/Wfx8tXPn6cRcyL400bz9dcudo16xgWxztu7mqrwqA+xmxIP35P/9gSvnvAu4+zbC4zVo673L7bQT4y4BnjrGn1OO54tPVlvTOMxftY+rHCtVZfObiQOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEj/A1KSr3T6mcmeAAAAAElFTkSuQmCC">
+<meta name="apple-mobile-web-app-title" content="Dũng_Factures_d’achats_taxis">
+<style>
+:root{--bg:#eef1f5;--surface:#fff;--ink:#16202e;--muted:#667085;--line:#d9dfe7;--accent:#1f4fd8;--on-accent:#fff;--danger:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--surface:#18202b;--ink:#e8edf3;--muted:#93a0b2;--line:#2a3544;--accent:#6f93ff;--on-accent:#0f141b;--danger:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#0f141b;--surface:#18202b;--ink:#e8edf3;--muted:#93a0b2;--line:#2a3544;--accent:#6f93ff;--on-accent:#0f141b;--danger:#ff7b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:1.3rem;overflow-wrap:anywhere;margin:8px 0 2px;letter-spacing:-.02em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top select{width:auto;padding:8px 10px}
+.sub{color:var(--muted);margin:0 0 16px}
+.total{display:flex;justify-content:space-between;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.total b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:14px 16px;cursor:pointer}
+.primary{background:var(--accent);color:var(--on-accent);font-weight:600;width:100%;display:block;text-align:center}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.danger{background:transparent;color:var(--danger);border:1px solid var(--line)}
+.row{display:flex;gap:8px;margin:10px 0}
+.row>*{flex:1}
+input,select{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+label{display:block;margin:10px 0 4px;color:var(--muted);font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.card img.prev{width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:var(--bg)}
+.item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;width:100%;text-align:left;color:var(--ink)}
+.item img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none;background:var(--bg)}
+.item .t{flex:1;min-width:0}
+.item .t div:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t div:last-child{color:var(--muted);font-size:.85rem}
+.amt{font-variant-numeric:tabular-nums;font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:28px 8px}
+.hide{display:none}
+.how{white-space:pre-line;color:var(--ink);font-size:.92rem}
+.top .r{display:flex;gap:8px;align-items:center}
+.top .r button{padding:8px 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:var(--ink)}
+.opt input{width:auto;margin-top:4px}
+.opt b{display:block;font-weight:600}
+.opt small{display:block;color:var(--muted)}
+h2.st{margin:16px 0 4px;font-size:1.05rem}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:.9rem;margin:8px 0}
+.chk input{width:auto;margin-top:3px}
+.bn{border:1px solid var(--accent);border-radius:12px;padding:12px;margin-top:8px;background:var(--surface)}
+.msg{color:var(--muted);font-size:.9rem;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1 data-i="title">Dũng_Factures_d’achats_taxis</h1><div class="r"><button class="ghost" id="gear" data-i="settings">Réglages</button><select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="vi">Tiếng Việt</option></select></div></div>
+  <p class="sub" data-i="sub">Photographiez un justificatif, il reste sur votre iPhone.</p>
+
+  <section id="home">
+    <div class="total"><span data-i="total">Total archivé</span><b id="total">0,00 €</b></div>
+    <label class="btn primary" for="cam" data-i="photo">Photographier une facture</label>
+    <input id="cam" type="file" accept="image/*" capture="environment" class="hide">
+    <div class="row">
+      <select id="filter"><option value="">Toutes les catégories</option></select>
+      <button class="ghost" id="csv" data-i="csv">Copier le CSV</button>
+    </div>
+    <div id="bn" class="bn hide">
+      <div data-i="bnTxt">Facture enregistrée.</div>
+      <div class="row">
+        <button class="ghost" id="bn-no" data-i="later">Plus tard</button>
+        <button class="primary" id="bn-yes" data-i="savePhoto">Enregistrer la photo</button>
+      </div>
+    </div>
+    <div id="msg" class="msg"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="settings" class="hide">
+    <div class="card">
+      <h2 class="st" style="margin-top:0" data-i="setTitle">Emplacement d’enregistrement</h2>
+      <label class="opt"><input type="radio" name="dest" value="browser"><span><b data-i="dBrowser">Dans l’application seulement</b><small data-i="dBrowserH">Les factures restent dans ce navigateur.</small></span></label>
+      <label class="opt"><input type="radio" name="dest" value="ask"><span><b data-i="dAsk">Dans Fichiers, dossier choisi à chaque facture</b><small data-i="dAskH">Après chaque facture, un bouton ouvre le menu de l’iPhone pour choisir le dossier.</small></span></label>
+      <label class="opt"><input type="radio" name="dest" value="folder" id="d-folder"><span><b data-i="dFolder">Dans un dossier fixe</b><small data-i="dFolderH">Ordinateur (Chrome, Edge). Non disponible sur iPhone.</small></span></label>
+      <div id="frow" class="hide">
+        <div class="row"><button class="ghost" id="pick" data-i="pick">Choisir le dossier</button></div>
+        <div class="msg" id="fname"></div>
+      </div>
+      <h2 class="st" data-i="dataTitle">Sauvegarde</h2>
+    <div class="row">
+      <button class="ghost" id="bk" data-i="bk">Sauvegarder</button>
+      <button class="ghost" id="rs" data-i="rs">Restaurer</button>
+      <input id="rst" type="file" accept=".json,application/json" class="hide">
+    </div>
+      <h2 class="st" data-i="instTitle">Installer sur l’écran d’accueil</h2>
+      <div class="how" id="how"></div>
+      <div class="msg" data-i="instWarn"></div>
+      <div class="row"><button class="primary" id="s-back" data-i="back">Retour</button></div>
+    </div>
+  </section>
+
+  <section id="form" class="hide">
+    <div class="card">
+      <img class="prev" id="prev" alt="Aperçu de la facture">
+      <label for="f-sup" data-i="sup">Fournisseur</label><input id="f-sup" data-p="supPh" placeholder="Ex. EDF, Boulanger">
+      <div class="row">
+        <div><label for="f-date" data-i="date">Date</label><input id="f-date" type="date"></div>
+        <div><label for="f-amt" data-i="amt">Montant (€)</label><input id="f-amt" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+      </div>
+      <label for="f-cat" data-i="cat">Catégorie</label>
+      <select id="f-cat"></select>
+      <div class="row">
+        <button class="ghost" id="cancel" data-i="cancel">Annuler</button>
+        <button class="primary" id="save" data-i="save">Enregistrer</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="detail" class="hide">
+    <div class="card">
+      <img class="prev" id="d-img" alt="Facture archivée" style="max-height:60vh">
+      <h2 id="d-title" style="margin:12px 0 2px;font-size:1.2rem"></h2>
+      <div id="d-meta" class="msg"></div>
+      <div class="row">
+        <button class="ghost" id="back" data-i="back">Retour</button>
+        <button class="primary" id="edit" data-i="edit">Modifier</button>
+      </div>
+      <div class="row">
+        <button class="danger" id="del" data-i="del">Supprimer</button>
+        <button class="ghost" id="dsave" data-i="savePhoto">Enregistrer la photo</button>
+      </div>
+      <div id="d-confirm" class="row hide">
+        <button class="ghost" id="d-no" data-i="keep">Garder</button>
+        <button class="danger" id="d-yes" data-i="confirmDel">Confirmer la suppression</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const I18N={
+fr:{loc:"fr-FR",title:"Dũng_Factures_d’achats_taxis",sub:"Photographiez un justificatif, il reste sur votre iPhone.",total:"Total archivé",photo:"Photographier une facture",csv:"Copier le CSV",allCats:"Toutes les catégories",
+sup:"Fournisseur",supPh:"Ex. EDF, Boulanger",date:"Date",amt:"Montant (€)",cat:"Catégorie",cancel:"Annuler",save:"Enregistrer",back:"Retour",edit:"Modifier",del:"Supprimer",keep:"Garder",confirmDel:"Confirmer la suppression",
+empty:"Aucune facture pour le moment. Touchez le bouton bleu pour commencer.",noname:"Sans nom",savedOn:"Enregistrée le {d} à {h}",
+errPhoto:"Impossible de lire cette photo. Réessayez.",errSave:"Enregistrement impossible: stockage plein ou bloqué.",tempSave:"Enregistré temporairement seulement: ce navigateur bloque le stockage.",errDel:"Suppression impossible.",
+csvOk:"CSV copié. Collez-le dans Notes, Mail ou Numbers.",csvNo:"Copie refusée par le navigateur.",noStore:"Stockage local indisponible: les factures seront perdues à la fermeture.",errRead:"Lecture impossible.",
+settings:"Réglages",instTitle:"Installer sur l’écran d’accueil",instBody:"1. Ouvrez cette page dans Safari (pas dans l’app Claude).\n2. Touchez Partager, puis « Sur l’écran d’accueil ».\n3. Touchez Ajouter: l’appli s’ouvre en plein écran.\nAndroid: menu ⋮ puis « Ajouter à l’écran d’accueil ».",instWarn:"Important: l’appli installée a son propre stockage. Sauvegardez d’abord vos factures (bouton Sauvegarder), puis restaurez-les dans l’appli installée.",instDone:"Vous utilisez déjà l’appli installée.",setTitle:"Emplacement d’enregistrement",dBrowser:"Dans l’application seulement",dBrowserH:"Les factures restent dans ce navigateur.",dAsk:"Dans Fichiers, dossier choisi à chaque facture",dAskH:"Après chaque facture, un bouton ouvre le menu de l’iPhone pour choisir le dossier.",dFolder:"Dans un dossier fixe",dFolderH:"Ordinateur (Chrome, Edge). Non disponible sur iPhone.",pick:"Choisir le dossier",noFolder:"Aucun dossier choisi",folderOk:"Copie enregistrée dans le dossier.",folderErr:"Copie dans le dossier impossible. Rechoisissez le dossier dans Réglages.",dataTitle:"Sauvegarde",
+bnTxt:"Facture enregistrée.",later:"Plus tard",savePhoto:"Enregistrer la photo",photoOk:"Photo envoyée. Choisissez le dossier dans Fichiers.",photoErr:"Enregistrement de la photo impossible.",
+bk:"Sauvegarder",rs:"Restaurer",bkNone:"Aucune facture à sauvegarder.",bkOk:"Sauvegarde créée. Choisissez Enregistrer dans Fichiers.",bkErr:"Sauvegarde impossible sur cet appareil.",rsOk:"{n} facture(s) restaurée(s), {m} déjà présente(s).",rsBad:"Fichier de sauvegarde invalide.",
+csvHead:["Date","Fournisseur","Catégorie","Montant","Enregistrée le"],
+cats:{"Énergie":"Énergie","Nourriture":"Nourriture","Carburant":"Carburant","Courses":"Courses","Santé":"Santé","Transport":"Transport","Logement":"Logement","Travail":"Travail","Autre":"Autre"}},
+vi:{loc:"vi-VN",title:"Dũng_Factures_d’achats_taxis",sub:"Chụp ảnh chứng từ, ảnh được lưu ngay trên iPhone của bạn.",total:"Tổng đã lưu",photo:"Chụp hóa đơn",csv:"Sao chép CSV",allCats:"Tất cả danh mục",
+sup:"Nhà cung cấp",supPh:"VD: EDF, Boulanger",date:"Ngày",amt:"Số tiền (€)",cat:"Danh mục",cancel:"Hủy",save:"Lưu",back:"Quay lại",edit:"Sửa",del:"Xóa",keep:"Giữ lại",confirmDel:"Xác nhận xóa",
+empty:"Chưa có hóa đơn nào. Nhấn nút màu xanh để bắt đầu.",noname:"Không tên",savedOn:"Đã lưu lúc {h} ngày {d}",
+errPhoto:"Không đọc được ảnh này. Vui lòng thử lại.",errSave:"Không thể lưu: bộ nhớ đầy hoặc bị chặn.",tempSave:"Chỉ lưu tạm thời: trình duyệt này chặn bộ nhớ.",errDel:"Không thể xóa.",
+csvOk:"Đã sao chép CSV. Dán vào Ghi chú, Mail hoặc Numbers.",csvNo:"Trình duyệt từ chối sao chép.",noStore:"Bộ nhớ cục bộ không khả dụng: hóa đơn sẽ mất khi đóng ứng dụng.",errRead:"Không thể đọc dữ liệu.",
+settings:"Cài đặt",instTitle:"Cài vào màn hình chính",instBody:"1. Mở trang này trong Safari (không phải trong ứng dụng Claude).\n2. Nhấn Chia sẻ, rồi « Thêm vào MH chính ».\n3. Nhấn Thêm: ứng dụng sẽ mở toàn màn hình.\nAndroid: menu ⋮ rồi « Thêm vào màn hình chính ».",instWarn:"Lưu ý: ứng dụng đã cài có bộ nhớ riêng. Hãy sao lưu hóa đơn trước (nút Sao lưu), rồi khôi phục trong ứng dụng đã cài.",instDone:"Bạn đang dùng ứng dụng đã cài.",setTitle:"Nơi lưu dữ liệu",dBrowser:"Chỉ trong ứng dụng",dBrowserH:"Hóa đơn chỉ lưu trong trình duyệt này.",dAsk:"Trong Tệp, chọn thư mục mỗi lần",dAskH:"Sau mỗi hóa đơn, một nút mở menu của iPhone để chọn thư mục.",dFolder:"Trong một thư mục cố định",dFolderH:"Máy tính (Chrome, Edge). Không có trên iPhone.",pick:"Chọn thư mục",noFolder:"Chưa chọn thư mục",folderOk:"Đã lưu bản sao vào thư mục.",folderErr:"Không thể sao chép vào thư mục. Hãy chọn lại thư mục trong Cài đặt.",dataTitle:"Sao lưu",
+bnTxt:"Đã lưu hóa đơn.",later:"Để sau",savePhoto:"Lưu ảnh",photoOk:"Đã gửi ảnh. Hãy chọn thư mục trong Tệp.",photoErr:"Không thể lưu ảnh.",
+bk:"Sao lưu",rs:"Khôi phục",bkNone:"Không có hóa đơn để sao lưu.",bkOk:"Đã tạo bản sao lưu. Chọn Lưu vào Tệp.",bkErr:"Không thể sao lưu trên thiết bị này.",rsOk:"Đã khôi phục {n} hóa đơn, {m} hóa đơn đã có sẵn.",rsBad:"Tệp sao lưu không hợp lệ.",
+csvHead:["Ngày","Nhà cung cấp","Danh mục","Số tiền","Đã lưu lúc"],
+cats:{"Énergie":"Năng lượng","Nourriture":"Thực phẩm","Carburant":"Nhiên liệu","Courses":"Đi chợ","Santé":"Sức khỏe","Transport":"Đi lại","Logement":"Nhà ở","Travail":"Công việc","Autre":"Khác"}}
+};
+let LANG="fr";
+try{const sv=localStorage.getItem("lang");if(sv&&I18N[sv])LANG=sv;else if((navigator.language||"").toLowerCase().startsWith("vi"))LANG="vi"}catch(e){}
+const tr=k=>I18N[LANG][k];
+const tc=c=>I18N[LANG].cats[c]||c;
+const hm=d=>new Date(d).toLocaleTimeString(tr("loc"),{hour:"2-digit",minute:"2-digit"});
+const CATS=["Énergie","Nourriture","Carburant","Courses","Santé","Transport","Logement","Travail","Autre"];
+const $=id=>document.getElementById(id);
+let db,pending=null,current=null,mem=[];
+
+let mode="mem",editing=null;
+async function put(rec){
+  if(mode==="idb"){await new Promise((res,rej)=>{const t=db.transaction("inv","readwrite");t.objectStore("inv").put(rec);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+  else if(mode==="ls")lsSet(lsGet().map(x=>x.id===rec.id?rec:x));
+  else mem=mem.map(x=>x.id===rec.id?rec:x)}
+function openDB(){return new Promise((res,rej)=>{
+  try{const r=indexedDB.open("factures",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("inv",{keyPath:"id",autoIncrement:true});
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error("blocked"))}catch(e){rej(e)}})}
+function req(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function lsGet(){try{return JSON.parse(localStorage.getItem("factures")||"[]")}catch(e){return []}}
+function lsSet(a){localStorage.setItem("factures",JSON.stringify(a))}
+async function all(){
+  let r=[];
+  if(mode==="idb"){r=await req(db.transaction("inv").objectStore("inv").getAll())}
+  else if(mode==="ls"){r=lsGet()}else r=mem;
+  return r.slice().sort((a,b)=>b.date.localeCompare(a.date))}
+async function add(rec){
+  if(mode==="idb"){await new Promise((res,rej)=>{const t=db.transaction("inv","readwrite");t.objectStore("inv").add(rec);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+  else if(mode==="ls"){rec.id=Date.now();const a=lsGet();a.push(rec);lsSet(a)}
+  else{rec.id=Date.now();mem.push(rec)}}
+async function del(id){
+  if(mode==="idb"){await new Promise((res,rej)=>{const t=db.transaction("inv","readwrite");t.objectStore("inv").delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+  else if(mode==="ls")lsSet(lsGet().filter(x=>x.id!==id));
+  else mem=mem.filter(x=>x.id!==id)}
+const toURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+
+const fts=x=>x?tr("savedOn").replace("{d}",new Date(x).toLocaleDateString(tr("loc"),{day:"numeric",month:"short",year:"numeric"})).replace("{h}",hm(x)):"";
+const eur=n=>n.toLocaleString(tr("loc"),{style:"currency",currency:"EUR"});
+const fdate=d=>new Date(d+"T12:00:00").toLocaleDateString(tr("loc"),{day:"numeric",month:"short",year:"numeric"});
+function show(id){["home","form","detail","settings"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+
+function compress(file){return new Promise((res,rej)=>{
+  const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));
+    const c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    c.toBlob(b=>b?res(b):rej(new Error("compression")),"image/jpeg",.8)};
+  img.onerror=()=>rej(new Error("image"));img.src=u})}
+
+async function render(){
+  const f=$("filter").value,items=(await all()).filter(i=>!f||i.cat===f);
+  $("total").textContent=eur(items.reduce((s,i)=>s+i.amt,0));
+  const L=$("list");L.innerHTML="";
+  if(!items.length){L.innerHTML='<div class="empty"></div>';L.firstChild.textContent=tr("empty");return}
+  items.forEach(i=>{
+    const b=document.createElement("button");b.className="item";
+    const im=document.createElement("img");im.alt="";im.src=i.img;
+    const t=document.createElement("div");t.className="t";
+    const a=document.createElement("div");a.textContent=i.sup||tr("noname");
+    const m=document.createElement("div");m.textContent=fdate(i.date)+" – "+tc(i.cat)+(i.ts?" – "+hm(i.ts):"");
+    t.append(a,m);
+    const p=document.createElement("div");p.className="amt";p.textContent=eur(i.amt);
+    b.append(im,t,p);b.onclick=()=>detail(i);L.append(b)})}
+
+function detail(i){
+  current=i;$("d-img").src=i.img;
+  $("d-title").textContent=(i.sup||tr("noname"))+" · "+eur(i.amt);
+  $("d-meta").textContent=fdate(i.date)+" – "+tc(i.cat)+(i.ts?"\n"+fts(i.ts):"");$("d-meta").style.whiteSpace="pre-line";
+  $("d-confirm").classList.add("hide");show("detail")}
+
+$("cam").onchange=async e=>{$("bn").classList.add("hide");
+  const file=e.target.files[0];e.target.value="";if(!file)return;
+  try{pending=await compress(file)}catch(err){$("msg").textContent=tr("errPhoto");return}
+  $("prev").src=URL.createObjectURL(pending);
+  editing=null;$("f-sup").value="";$("f-amt").value="";
+  $("f-date").value=new Date().toISOString().slice(0,10);show("form")};
+$("cancel").onclick=()=>{pending=null;editing=null;show("home")};
+$("save").onclick=async()=>{
+  const permP=DEST==="folder"?folderPerm():null;
+  const amt=parseFloat($("f-amt").value.replace(",","."));
+  if(isNaN(amt)){$("f-amt").focus();return}
+  try{
+    const rec={sup:$("f-sup").value.trim(),date:$("f-date").value,amt,cat:$("f-cat").value};
+    savedRec=rec;
+    if(editing){rec.id=editing.id;rec.img=editing.img;rec.ts=editing.ts;await put(rec)}
+    else{
+      rec.img=await toURL(pending);rec.ts=new Date().toISOString();
+      try{await add(rec)}
+      catch(e){if(mode==="idb"){mode="ls";await add(rec)}else throw e}
+    }
+  }catch(err){$("msg").textContent=tr("errSave");return}
+  const wasNew=!editing;pending=null;editing=null;await render();show("home");
+  const sr=savedRec;
+  if(wasNew&&DEST==="ask")$("bn").classList.remove("hide");else{$("bn").classList.add("hide");if(DEST!=="ask")savedRec=null}
+  if(DEST==="folder"&&sr){const r=sr;try{const h=await permP;if(!h)throw 0;await writeToFolder(h,r);$("msg").textContent=tr("folderOk")}catch(e){$("msg").textContent=tr("folderErr")}}
+  if(mode==="mem")$("msg").textContent=tr("tempSave")};
+$("edit").onclick=()=>{
+  editing=current;$("prev").src=current.img;
+  $("f-sup").value=current.sup;$("f-date").value=current.date;
+  $("f-amt").value=current.amt;$("f-cat").value=current.cat;show("form")};
+$("back").onclick=()=>show("home");
+$("del").onclick=()=>$("d-confirm").classList.remove("hide");
+$("d-no").onclick=()=>$("d-confirm").classList.add("hide");
+$("d-yes").onclick=async()=>{try{await del(current.id)}catch(e){$("msg").textContent=tr("errDel")}
+  await render();show("home")};
+$("filter").onchange=render;
+$("csv").onclick=async()=>{
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[tr("csvHead"),...(await all()).map(i=>[i.date,i.sup,tc(i.cat),i.amt.toFixed(2),i.ts?new Date(i.ts).toLocaleString(tr("loc")):""])];
+  const txt=rows.map(r=>r.map(q).join(";")).join("\n");
+  try{await navigator.clipboard.writeText(txt);$("msg").textContent=tr("csvOk")}
+  catch(e){$("msg").textContent=tr("csvNo")}};
+
+let DL=null;
+try{if(window.claude&&claude.use)claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}
+async function sendFile(file){
+  if(DL){await DL.save({filename:file.name,data:file});return}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+  const u=URL.createObjectURL(file),a=document.createElement("a");a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function dataToFile(u,name){const p=u.split(","),mime=(p[0].match(/:(.*?);/)||[,"image/jpeg"])[1],bin=atob(p[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new File([a],name,{type:mime})}
+const photoName=r=>((r.date||"")+"_"+(r.sup||"facture")+"_"+r.amt.toFixed(2)+".jpg").replace(/[\\\/:*?"<>|\s]+/g,"_");
+let savedRec=null;
+async function savePhoto(r){
+  try{await sendFile(dataToFile(r.img,photoName(r)));$("msg").textContent=tr("photoOk")}
+  catch(e){if(e&&(e.name==="AbortError"||e.code==="declined"))return;$("msg").textContent=tr("photoErr")}}
+let DEST="browser";
+try{const d=localStorage.getItem("dest");if(d)DEST=d;else if(localStorage.getItem("ask")==="1")DEST="ask"}catch(e){}
+const canDir=typeof window.showDirectoryPicker==="function";
+if(!canDir&&DEST==="folder")DEST="browser";
+function cfgDB(){return new Promise((res,rej)=>{const r=indexedDB.open("factures_cfg",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function cfgSet(k,v){const d=await cfgDB();return new Promise((res,rej)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function cfgGet(k){const d=await cfgDB();return new Promise((res,rej)=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function folderPerm(){
+  try{const h=await cfgGet("dir");if(!h)return null;
+    if(h.queryPermission){let p=await h.queryPermission({mode:"readwrite"});if(p!=="granted"&&h.requestPermission)p=await h.requestPermission({mode:"readwrite"});if(p!=="granted")return null}
+    return h}catch(e){return null}}
+async function writeFile(h,name,blob){const fh=await h.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close()}
+async function writeToFolder(h,rec){
+  await writeFile(h,photoName(rec),dataToFile(rec.img,photoName(rec)));
+  const items=(await all()).map(({id,...r})=>r);
+  await writeFile(h,"factures.json",new Blob([JSON.stringify({app:"factures",version:1,exported:new Date().toISOString(),items})],{type:"application/json"}))}
+async function showFolder(){
+  let n="";try{const h=await cfgGet("dir");if(h)n=h.name||"✓"}catch(e){}
+  $("fname").textContent=n||tr("noFolder")}
+function syncDest(){
+  document.querySelectorAll('input[name=dest]').forEach(r=>r.checked=r.value===DEST);
+  $("frow").classList.toggle("hide",DEST!=="folder");
+  $("d-folder").disabled=!canDir;if(DEST==="folder")showFolder()}
+document.querySelectorAll('input[name=dest]').forEach(r=>r.onchange=()=>{DEST=r.value;try{localStorage.setItem("dest",DEST)}catch(e){}$("bn").classList.add("hide");syncDest()});
+$("pick").onclick=async()=>{
+  try{const h=await window.showDirectoryPicker({mode:"readwrite"});await cfgSet("dir",h);await showFolder()}
+  catch(e){if(e&&e.name==="AbortError")return;$("msg").textContent=tr("folderErr")}};
+function setHow(){$("how").textContent=tr(standalone()?"instDone":"instBody")}
+$("gear").onclick=()=>{syncDest();setHow();show("settings")};
+$("s-back").onclick=()=>show("home");
+const standalone=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){return false}};
+$("bn-no").onclick=()=>{$("bn").classList.add("hide");savedRec=null};
+$("bn-yes").onclick=async()=>{const r=savedRec;$("bn").classList.add("hide");savedRec=null;if(r)await savePhoto(r)};
+$("dsave").onclick=()=>savePhoto(current);
+$("bk").onclick=async()=>{
+  const items=await all();
+  if(!items.length){$("msg").textContent=tr("bkNone");return}
+  const data=JSON.stringify({app:"factures",version:1,exported:new Date().toISOString(),items:items.map(({id,...r})=>r)});
+  const name="Factures_sauvegarde_"+new Date().toISOString().slice(0,10)+".json";
+  try{
+    await sendFile(new File([data],name,{type:"application/json"}));
+    $("msg").textContent=tr("bkOk")
+  }catch(e){if(e&&(e.name==="AbortError"||e.code==="declined"))return;$("msg").textContent=tr("bkErr")}};
+$("rs").onclick=()=>$("rst").click();
+$("rst").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";if(!file)return;
+  try{
+    const d=JSON.parse(await file.text());
+    if(!d||d.app!=="factures"||!Array.isArray(d.items))throw 0;
+    const key=r=>[r.ts||"",r.date,r.amt,r.sup,(r.img||"").length].join("|");
+    const have=new Set((await all()).map(key));let n=0,m=0;
+    for(const r of d.items){
+      if(!r||!r.img||isNaN(r.amt)||!r.date){continue}
+      if(have.has(key(r))){m++;continue}
+      await add({sup:r.sup||"",date:r.date,amt:+r.amt,cat:CATS.includes(r.cat)?r.cat:"Autre",img:r.img,ts:r.ts});have.add(key(r));n++}
+    await render();$("msg").textContent=tr("rsOk").replace("{n}",n).replace("{m}",m)
+  }catch(err){$("msg").textContent=tr("rsBad")}};
+function fillCats(){
+  const fc=$("f-cat"),fl=$("filter"),v1=fc.value,v2=fl.value;
+  fc.innerHTML="";fl.innerHTML="";
+  const o0=document.createElement("option");o0.value="";o0.textContent=tr("allCats");fl.append(o0);
+  CATS.forEach(c=>{[fc,fl].forEach(sel=>{const o=document.createElement("option");o.value=c;o.textContent=tc(c);sel.append(o)})});
+  fc.value=v1||CATS[0];fl.value=v2}
+function applyLang(){
+  document.documentElement.lang=LANG;document.title=tr("title");$("lang").value=LANG;
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=tr(e.dataset.i));
+  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=tr(e.dataset.p));
+  fillCats();setHow();$("msg").textContent="";if(DEST==="folder"&&!$("settings").classList.contains("hide"))showFolder();
+  if(!$("detail").classList.contains("hide")&&current){const c=$("d-confirm").classList.contains("hide");detail(current);if(!c)$("d-confirm").classList.remove("hide")}
+  if(db||mode!=="mem"||true)render().catch(()=>{})}
+$("lang").onchange=e=>{LANG=e.target.value;try{localStorage.setItem("lang",LANG)}catch(err){}applyLang()};
+applyLang();
+(async()=>{
+  try{db=await openDB();await req(db.transaction("inv").objectStore("inv").count());mode="idb"}
+  catch(e){try{localStorage.setItem("t","1");localStorage.removeItem("t");mode="ls"}catch(e2){mode="mem"}}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  if(mode==="mem")$("msg").textContent=tr("noStore");
+  try{await render()}catch(e){$("msg").textContent=tr("errRead")}
+})();
+</script>
+
+</body>
+</html>
