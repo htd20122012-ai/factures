@@ -99,7 +99,7 @@ tfoot td{font-weight:700;border-bottom:0}
     <!-- Un seul input SANS capture : iOS propose « Prendre une photo » + « Photothèque » (le plus fiable) -->
     <div class="card" style="margin-bottom:12px;padding:12px">
       <div style="font-weight:600;margin-bottom:6px" data-i="photo">Photographier une facture</div>
-      <div style="color:var(--muted);font-size:.85rem;margin-bottom:8px">Caméra ou photothèque (HEIC accepté)</div>
+      <div style="color:var(--muted);font-size:.85rem;margin-bottom:8px">Caméra ou photothèque · OCR auto (fournisseur + montant)</div>
       <input id="cam" type="file" accept="image/*"
         style="display:block;width:100%;padding:14px 8px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)">
     </div>
@@ -209,6 +209,7 @@ tfoot td{font-weight:700;border-bottom:0}
   </section>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 const I18N={
 fr:{loc:"fr-FR",title:"Dũng_Factures_d’achats_taxis",sub:"Photographiez un justificatif, il reste sur votre iPhone.",total:"Total archivé",photo:"Photographier une facture",csv:"Copier le CSV",allCats:"Toutes les catégories",
@@ -216,6 +217,7 @@ sup:"Fournisseur",supPh:"Ex. EDF, Boulanger",date:"Date",amt:"Montant (€)",cat
 empty:"Aucune facture pour le moment. Touchez le bouton bleu pour commencer.",noname:"Sans nom",savedOn:"Enregistrée le {d} à {h}",
 errPhoto:"Impossible de lire cette photo. Réessayez.",errSave:"Enregistrement impossible: stockage plein ou bloqué.",tempSave:"Enregistré temporairement seulement: ce navigateur bloque le stockage.",errDel:"Suppression impossible.",
 csvOk:"CSV copié. Collez-le dans Notes, Mail ou Numbers.",csvNo:"Copie refusée par le navigateur.",noStore:"Stockage local indisponible: les factures seront perdues à la fermeture.",errRead:"Lecture impossible.",
+ocrStart:"Reconnaissance du texte…",ocrOk:"Texte reconnu. Vérifiez fournisseur et montant.",ocrFail:"Reconnaissance impossible (réseau ou mémoire). Saisissez manuellement.",ocrFirst:"Premier usage : téléchargement du modèle OCR (~5 Mo)…",
 settings:"Réglages",instTitle:"Installer sur l’écran d’accueil",instBody:"1. Ouvrez cette page dans Safari (pas dans l’app Claude).\n2. Touchez Partager, puis « Sur l’écran d’accueil ».\n3. Touchez Ajouter: l’appli s’ouvre en plein écran.\nAndroid: menu ⋮ puis « Ajouter à l’écran d’accueil ».",instWarn:"Important: l’appli installée a son propre stockage. Sauvegardez d’abord vos factures (bouton Sauvegarder), puis restaurez-les dans l’appli installée.",instDone:"Vous utilisez déjà l’appli installée.",setTitle:"Emplacement d’enregistrement",dBrowser:"Dans l’application seulement",dBrowserH:"Les factures restent dans ce navigateur.",dAsk:"Dans Fichiers, dossier choisi à chaque facture",dAskH:"Après chaque facture, un bouton ouvre le menu de l’iPhone pour choisir le dossier.",dFolder:"Dans un dossier fixe",dFolderH:"Ordinateur (Chrome, Edge). Non disponible sur iPhone.",pick:"Choisir le dossier",noFolder:"Aucun dossier choisi",folderOk:"Copie enregistrée dans le dossier.",folderErr:"Copie dans le dossier impossible. Rechoisissez le dossier dans Réglages.",dataTitle:"Sauvegarde",
 vat10:"TVA 10 %",vat20:"TVA 20 %",vat10e:"TVA 10 % (€)",vat20e:"TVA 20 % (€)",vatErr:"La TVA dépasse le montant total.",b10:"Montant à 10 % (€)",b20:"Montant à 20 % (€)",rate:"Taux de TVA",vatTot:"TVA totale",part10:"Part à 10 %",part20:"Part à 20 %",vdet:"Afficher le détail TVA 10 % et 20 %",rate10:"Taux 10 %",rate20:"Taux 20 %",ttcS:"Montant",vatS:"TVA",mixHint:"Mixte : saisissez le montant à 20 % (ou à 10 %), l’autre part se calcule automatiquement.",rMix:"Mixte 10 % + 20 %",rNone:"Sans TVA",p10:"Part TTC à 10 % (€), le reste est à 20 %",vatLine:"TVA 10 % : {a} · TVA 20 % : {b}",report:"Relevé annuel",year:"Année",month:"Mois",ttc:"TTC",ht:"HT",nb:"Nb",totalRow:"Total",repTitle:"Relevé annuel {y}",repNone:"Aucune facture pour {y}.",fileCsv:"Enregistrer (CSV)",repOk:"Relevé prêt. Choisissez Enregistrer dans Fichiers.",repErr:"Création du relevé impossible.",
 bnTxt:"Facture enregistrée.",later:"Plus tard",savePhoto:"Enregistrer la photo",photoOk:"Photo envoyée. Choisissez le dossier dans Fichiers.",photoErr:"Enregistrement de la photo impossible.",
@@ -227,6 +229,7 @@ sup:"Nhà cung cấp",supPh:"VD: EDF, Boulanger",date:"Ngày",amt:"Số tiền (
 empty:"Chưa có hóa đơn nào. Nhấn nút màu xanh để bắt đầu.",noname:"Không tên",savedOn:"Đã lưu lúc {h} ngày {d}",
 errPhoto:"Không đọc được ảnh này. Vui lòng thử lại.",errSave:"Không thể lưu: bộ nhớ đầy hoặc bị chặn.",tempSave:"Chỉ lưu tạm thời: trình duyệt này chặn bộ nhớ.",errDel:"Không thể xóa.",
 csvOk:"Đã sao chép CSV. Dán vào Ghi chú, Mail hoặc Numbers.",csvNo:"Trình duyệt từ chối sao chép.",noStore:"Bộ nhớ cục bộ không khả dụng: hóa đơn sẽ mất khi đóng ứng dụng.",errRead:"Không thể đọc dữ liệu.",
+ocrStart:"Đang nhận dạng văn bản…",ocrOk:"Đã nhận dạng. Hãy kiểm tra nhà cung cấp và số tiền.",ocrFail:"Không nhận dạng được (mạng hoặc bộ nhớ). Hãy nhập thủ công.",ocrFirst:"Lần đầu: tải mô hình OCR (~5 Mo)…",
 settings:"Cài đặt",instTitle:"Cài vào màn hình chính",instBody:"1. Mở trang này trong Safari (không phải trong ứng dụng Claude).\n2. Nhấn Chia sẻ, rồi « Thêm vào MH chính ».\n3. Nhấn Thêm: ứng dụng sẽ mở toàn màn hình.\nAndroid: menu ⋮ rồi « Thêm vào màn hình chính ».",instWarn:"Lưu ý: ứng dụng đã cài có bộ nhớ riêng. Hãy sao lưu hóa đơn trước (nút Sao lưu), rồi khôi phục trong ứng dụng đã cài.",instDone:"Bạn đang dùng ứng dụng đã cài.",setTitle:"Nơi lưu dữ liệu",dBrowser:"Chỉ trong ứng dụng",dBrowserH:"Hóa đơn chỉ lưu trong trình duyệt này.",dAsk:"Trong Tệp, chọn thư mục mỗi lần",dAskH:"Sau mỗi hóa đơn, một nút mở menu của iPhone để chọn thư mục.",dFolder:"Trong một thư mục cố định",dFolderH:"Máy tính (Chrome, Edge). Không có trên iPhone.",pick:"Chọn thư mục",noFolder:"Chưa chọn thư mục",folderOk:"Đã lưu bản sao vào thư mục.",folderErr:"Không thể sao chép vào thư mục. Hãy chọn lại thư mục trong Cài đặt.",dataTitle:"Sao lưu",
 vat10:"VAT 10 %",vat20:"VAT 20 %",vat10e:"VAT 10 % (€)",vat20e:"VAT 20 % (€)",vatErr:"VAT vượt quá tổng số tiền.",b10:"Số tiền ở mức 10 % (€)",b20:"Số tiền ở mức 20 % (€)",rate:"Thuế suất VAT",vatTot:"Tổng VAT",part10:"Phần 10 %",part20:"Phần 20 %",vdet:"Hiện chi tiết VAT 10 % và 20 %",rate10:"Mức 10 %",rate20:"Mức 20 %",ttcS:"Số tiền",vatS:"VAT",mixHint:"Hỗn hợp: nhập số tiền ở mức 20 % (hoặc 10 %), phần còn lại tự tính.",rMix:"Hỗn hợp 10 % + 20 %",rNone:"Không VAT",p10:"Phần TTC ở mức 10 % (€), phần còn lại 20 %",vatLine:"VAT 10 %: {a} · VAT 20 %: {b}",report:"Báo cáo năm",year:"Năm",month:"Tháng",ttc:"Tổng (TTC)",ht:"Chưa thuế (HT)",nb:"SL",totalRow:"Tổng",repTitle:"Báo cáo năm {y}",repNone:"Không có hóa đơn cho {y}.",fileCsv:"Lưu (CSV)",repOk:"Báo cáo đã sẵn sàng. Chọn Lưu vào Tệp.",repErr:"Không thể tạo báo cáo.",
 bnTxt:"Đã lưu hóa đơn.",later:"Để sau",savePhoto:"Lưu ảnh",photoOk:"Đã gửi ảnh. Hãy chọn thư mục trong Tệp.",photoErr:"Không thể lưu ảnh.",
@@ -395,6 +398,83 @@ function dbg(t){
     if(lines.length>12)el.textContent=lines.slice(-12).join("\n");
   }catch(e){}
 }
+
+// --- OCR (Tesseract.js) : extraction fournisseur + montant ---
+let ocrWorker=null, ocrReady=false;
+async function getOcrWorker(){
+  if(ocrWorker)return ocrWorker;
+  if(typeof Tesseract==="undefined")throw new Error("Tesseract non chargé");
+  dbg("init OCR worker (fra)…");
+  $("msg").textContent=tr("ocrFirst");
+  ocrWorker=await Tesseract.createWorker("fra",1,{
+    logger:m=>{
+      if(m.status==="recognizing text")dbg("OCR "+Math.round((m.progress||0)*100)+"%");
+      else if(m.status==="loading language traineddata")dbg("chargement modèle…");
+    }
+  });
+  ocrReady=true;
+  dbg("OCR worker prêt");
+  return ocrWorker;
+}
+function normalizeAmt(s){
+  // FR: 1.234,56 ou 1234,56 ou 1 234,56 → float
+  let t=String(s).replace(/\s/g,"").replace(/[€EUR]/gi,"").trim();
+  if(/\d+\.\d{3},\d{2}$/.test(t))t=t.replace(/\./g,"").replace(",",".");
+  else if(/\d+,\d{2}$/.test(t))t=t.replace(",",".");
+  else if(/\d+\.\d{2}$/.test(t)){/* ok */}
+  else t=t.replace(",",".");
+  const v=parseFloat(t);
+  return isNaN(v)?0:v;
+}
+function parseInvoiceText(text){
+  if(!text||typeof text!=="string")return{};
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>1);
+  const full=text.replace(/\s+/g," ");
+  // --- Montant TTC (le plus grand plausible, prioritaire près des mots-clés) ---
+  const keywords=/(total|ttc|montant|à\s*payer|net\s*à\s*payer|somme|amount|total\s*ttc|montant\s*ttc|prix\s*ttc)/i;
+  let candidates=[];
+  const numRe=/(\d{1,5}(?:[ .]\d{3})*[.,]\d{2}|\d+[.,]\d{2})/g;
+  let m;
+  while((m=numRe.exec(text))!==null){
+    const v=normalizeAmt(m[1]);
+    if(v<0.5||v>99999)continue;
+    const ctx=text.slice(Math.max(0,m.index-40),m.index+m[0].length+10);
+    const score=(keywords.test(ctx)?30:0)+(v>5?10:0)+(ctx.toLowerCase().includes("€")||ctx.toLowerCase().includes("eur")?15:0);
+    candidates.push({v,score,raw:m[1],pos:m.index});
+  }
+  candidates.sort((a,b)=>b.score-a.score||b.v-a.v);
+  let amt=candidates.length?candidates[0].v:0;
+  // si plusieurs avec même score élevé, prendre le max
+  if(candidates.length>1&&candidates[0].score===candidates[1].score){
+    const top=candidates.filter(c=>c.score===candidates[0].score);
+    amt=Math.max(...top.map(c=>c.v));
+  }
+  // --- Fournisseur (premières lignes « propres ») ---
+  const skip=/^(facture|reçu|ticket|caisse|date|n[°o]|siret|siren|tva|tel|tél|www\.|http|@|€|\d{2}[\/.-]\d{2})/i;
+  let sup="";
+  for(const l of lines.slice(0,8)){
+    if(l.length<3||l.length>60)continue;
+    if(skip.test(l))continue;
+    if(/^\d+[.,]\d{2}/.test(l))continue;
+    if(/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}/.test(l))continue;
+    if(/^[\d\s.,€]+$/.test(l))continue;
+    // préfère les lignes en majuscules ou avec lettres
+    if(/[A-Za-zÀ-ÿ]{3,}/.test(l)){sup=l.replace(/\s{2,}/g," ").trim();break}
+  }
+  // --- Date (JJ/MM/AAAA ou JJ-MM-AAAA) ---
+  let date="";
+  const dRe=/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\b/;
+  const dm=text.match(dRe);
+  if(dm){
+    let d=+dm[1],mo=+dm[2],y=+dm[3];
+    if(y<100)y+=2000;
+    if(d>=1&&d<=31&&mo>=1&&mo<=12&&y>=2000&&y<=2100){
+      date=y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    }
+  }
+  return{sup,amt:amt>0?Math.round(amt*100)/100:0,date};
+}
+
 async function handleImageFile(file){
   const heic=isHeic(file);
   dbg("fichier: "+(file?(file.name||"sans nom")+" / "+(file.type||"?")+" / "+Math.round((file.size||0)/1024)+" Ko"+(heic?" HEIC":""):"aucun"));
@@ -420,9 +500,28 @@ async function handleImageFile(file){
     showVat();
     $("f-err").textContent="";
     $("f-date").value=new Date().toISOString().slice(0,10);
-    $("msg").textContent="";
     show("form");
     dbg("formulaire ouvert");
+
+    // OCR automatique
+    $("msg").textContent=tr("ocrStart");
+    try{
+      const worker=await getOcrWorker();
+      const {data:{text}}=await worker.recognize(pending);
+      dbg("OCR texte: "+(text||"").slice(0,180).replace(/\n/g," | "));
+      const p=parseInvoiceText(text||"");
+      if(p.sup){$("f-sup").value=p.sup;dbg("fournisseur: "+p.sup)}
+      if(p.amt>0){
+        $("f-amt").value=String(p.amt).replace(".",",");
+        splitBy(p.amt);
+        dbg("montant: "+p.amt);
+      }
+      if(p.date)$("f-date").value=p.date;
+      $("msg").textContent=tr("ocrOk");
+    }catch(ocrErr){
+      dbg("OCR fail: "+(ocrErr&&ocrErr.message?ocrErr.message:ocrErr));
+      $("msg").textContent=tr("ocrFail");
+    }
   }catch(err){
     pending=null;
     dbg("ERREUR photo: "+(err&&err.message?err.message:err));
