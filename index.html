@@ -34,6 +34,7 @@ h1{font-size:1.3rem;overflow-wrap:anywhere;margin:8px 0 2px;letter-spacing:-.02e
 .total b{font-size:1.5rem;font-variant-numeric:tabular-nums}
 button,.btn{font:inherit;border:0;border-radius:12px;padding:14px 16px;cursor:pointer}
 .primary{background:var(--accent);color:var(--on-accent);font-weight:600;width:100%;display:block;text-align:center}
+.cam-btn{display:block;width:100%;padding:18px 16px;font-size:1.05rem;border-radius:12px;cursor:pointer;text-align:center;box-sizing:border-box}
 .ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
 .danger{background:transparent;color:var(--danger);border:1px solid var(--line)}
 .row{display:flex;gap:8px;margin:10px 0}
@@ -94,7 +95,7 @@ tfoot td{font-weight:700;border-bottom:0}
     </div>
     <div class="r"><button class="ghost" id="gear" data-i="settings">Réglages</button><select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="vi">Tiếng Việt</option></select></div>
   </div>
-  <p class="sub" data-i="sub">Photographiez un justificatif, il reste sur votre iPhone.</p>
+  <p class="sub hide" data-i="sub">Photographiez un justificatif, il reste sur votre iPhone.</p>
 
   <section id="home">
     <div class="total"><span data-i="total">Total archivé</span><b id="total">0,00 €</b>
@@ -112,10 +113,10 @@ tfoot td{font-weight:700;border-bottom:0}
 
     <!-- Un seul input SANS capture : iOS propose « Prendre une photo » + « Photothèque » (le plus fiable) -->
     <div class="card" style="margin-bottom:12px;padding:12px">
-      <div style="font-weight:600;margin-bottom:6px" data-i="photo">Photographier une facture</div>
-      <div style="color:var(--muted);font-size:.85rem;margin-bottom:8px">Caméra ou photothèque · OCR auto (fournisseur + montant)</div>
-      <input id="cam" type="file" accept="image/*"
-        style="display:block;width:100%;padding:14px 8px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)">
+      <div style="font-weight:600;margin-bottom:10px" data-i="photo">Photographier une facture</div>
+      <div class="hide" style="color:var(--muted);font-size:.85rem;margin-bottom:8px">Caméra ou photothèque · OCR auto (fournisseur + montant)</div>
+      <label for="cam" class="cam-btn primary" data-i="chooseFile">Choisir le fichier</label>
+      <input id="cam" type="file" accept="image/*" class="hide">
     </div>
 
     <div class="row">
@@ -226,7 +227,7 @@ tfoot td{font-weight:700;border-bottom:0}
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 const I18N={
-fr:{loc:"fr-FR",title:"Dũng Factures",titleShort:"Factures taxis",sub:"Photographiez un justificatif, il reste sur votre iPhone.",total:"Total archivé",photo:"Photographier une facture",csv:"Copier le CSV",allCats:"Toutes les catégories",
+fr:{loc:"fr-FR",title:"Dũng Factures",titleShort:"Factures taxis",sub:"Photographiez un justificatif, il reste sur votre iPhone.",total:"Total archivé",photo:"Photographier une facture",chooseFile:"Choisir le fichier",csv:"Copier le CSV",allCats:"Toutes les catégories",
 sup:"Fournisseur",supPh:"Ex. EDF, Boulanger",date:"Date",amt:"Montant (€)",cat:"Catégorie",cancel:"Annuler",save:"Enregistrer",back:"Retour",edit:"Modifier",del:"Supprimer",keep:"Garder",confirmDel:"Confirmer la suppression",
 empty:"Aucune facture pour le moment. Touchez le bouton bleu pour commencer.",noname:"Sans nom",savedOn:"Enregistrée le {d} à {h}",
 errPhoto:"Impossible de lire cette photo. Réessayez.",errSave:"Enregistrement impossible: stockage plein ou bloqué.",tempSave:"Enregistré temporairement seulement: ce navigateur bloque le stockage.",errDel:"Suppression impossible.",
@@ -238,7 +239,7 @@ bnTxt:"Facture enregistrée.",later:"Plus tard",savePhoto:"Enregistrer la photo"
 bk:"Sauvegarder",rs:"Restaurer",dlApp:"Télécharger l’appli (HTML)",bkNone:"Aucune facture à sauvegarder.",bkOk:"Sauvegarde créée. Choisissez Enregistrer dans Fichiers.",bkErr:"Sauvegarde impossible sur cet appareil.",rsOk:"{n} facture(s) restaurée(s), {m} déjà présente(s).",rsBad:"Fichier de sauvegarde invalide.",
 csvHead:["Date","Fournisseur","Catégorie","Montant","TVA 10 %","TVA 20 %","Enregistrée le"],
 cats:{"Énergie":"Énergie","Nourriture":"Nourriture","Carburant":"Carburant","Courses":"Courses","Santé":"Santé","Transport":"Transport","Logement":"Logement","Travail":"Travail","Vêtement":"Vêtement","Pièces détachées":"Pièces détachées","Entretien véhicule":"Entretien véhicule","Autre":"Autre"}},
-vi:{loc:"vi-VN",title:"Dũng Factures",titleShort:"Hóa đơn taxi",sub:"Chụp ảnh chứng từ, ảnh được lưu ngay trên iPhone của bạn.",total:"Tổng đã lưu",photo:"Chụp hóa đơn",csv:"Sao chép CSV",allCats:"Tất cả danh mục",
+vi:{loc:"vi-VN",title:"Dũng Factures",titleShort:"Hóa đơn taxi",sub:"Chụp ảnh chứng từ, ảnh được lưu ngay trên iPhone của bạn.",total:"Tổng đã lưu",photo:"Chụp hóa đơn",chooseFile:"Chọn tệp",csv:"Sao chép CSV",allCats:"Tất cả danh mục",
 sup:"Nhà cung cấp",supPh:"VD: EDF, Boulanger",date:"Ngày",amt:"Số tiền (€)",cat:"Danh mục",cancel:"Hủy",save:"Lưu",back:"Quay lại",edit:"Sửa",del:"Xóa",keep:"Giữ lại",confirmDel:"Xác nhận xóa",
 empty:"Chưa có hóa đơn nào. Nhấn nút màu xanh để bắt đầu.",noname:"Không tên",savedOn:"Đã lưu lúc {h} ngày {d}",
 errPhoto:"Không đọc được ảnh này. Vui lòng thử lại.",errSave:"Không thể lưu: bộ nhớ đầy hoặc bị chặn.",tempSave:"Chỉ lưu tạm thời: trình duyệt này chặn bộ nhớ.",errDel:"Không thể xóa.",
