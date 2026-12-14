@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dũng Factures</title>
+<meta name="claude:search" content="Application mobile pour archiver ses factures: on photographie un justificatif avec la caméra de l’iPhone, on saisit fournisseur, date, montant et catégorie, puis on retrouve tout dans une liste avec total, TVA à 10 % et 20 %, export CSV et relevé annuel mois par mois. Les données restent sur l’appareil. Ressemble à un classeur de notes de frais ou un scanner de reçus.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f4fd8">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADGElEQVR4nO3bS27cOBRA0aTR+0hmvZxkqb2cZNZL6YEAoxD4Gv6USnz0OWOBIFTXFItWff3249cXeM5fV0+AdYmDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIP199QRe8t+//1w9hUf4/vP31VN4npWDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEhL/27lTZb99cetWb/E2SGOEVkcjqlOScRjhTQ+jkHLxpMpcx4fB+cRB2l8HFM2d7emzHl8HJxnh6+yxx/iiF3elDXjsEMch1n3fQSPFZI4SOIgiYMkDpI4SOIgiYO0zyGYE9K72yGOEVkcvAnGJsbHMWjZeDJlzuPj4DziII2PY8rm7taUOY+Pg/Ps8FXWm2An2SGOw6z7PoLHCkkcJHGQxEESB0kcJHGQxEHa5xDMCend7RDHiCwO3gRjE+PjGLRsPJky5/FxcB5xkMbHMWVzd2vKnMfHwXl2+CrrTbCT7BDHYdZ9H8FjhSQOkjhI4iCJgyQOkjhI4iDtcwj2sBPSz3PatkMcDz44n/U210d4rJDGx3HV/9tG/J/vg8bHwXnEQRofx1UbQxtSPrUdvso++E2wz7BmHHaI4/B5PrOH8VghiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIg7RPH95+/7/Wm4GrjXGWTOJ4+ho9/HscI64xzoa/ffvy6eg7pNa+F1t1/xyulzw71gHGWDWj2yvHCbX3rHa/rrxpnBVPjeM0O4/Wfx8tXPn6cRcyL400bz9dcudo16xgWxztu7mqrwqA+xmxIP35P/9gSvnvAu4+zbC4zVo673L7bQT4y4BnjrGn1OO54tPVlvTOMxftY+rHCtVZfObiQOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEj/A1KSr3T6mcmeAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADGElEQVR4nO3bS27cOBRA0aTR+0hmvZxkqb2cZNZL6YEAoxD4Gv6USnz0OWOBIFTXFItWff3249cXeM5fV0+AdYmDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIP199QRe8t+//1w9hUf4/vP31VN4npWDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEhL/27lTZb99cetWb/E2SGOEVkcjqlOScRjhTQ+jkHLxpMpcx4fB+cRB2l8HFM2d7emzHl8HJxnh6+yxx/iiF3elDXjsEMch1n3fQSPFZI4SOIgiYMkDpI4SOIgiYO0zyGYE9K72yGOEVkcvAnGJsbHMWjZeDJlzuPj4DziII2PY8rm7taUOY+Pg/Ps8FXWm2An2SGOw6z7PoLHCkkcJHGQxEESB0kcJHGQxEHa5xDMCend7RDHiCwO3gRjE+PjGLRsPJky5/FxcB5xkMbHMWVzd2vKnMfHwXl2+CrrTbCT7BDHYdZ9H8FjhSQOkjhI4iCJgyQOkjhI4iDtcwj2sBPSz3PatkMcDz44n/U210d4rJDGx3HV/9tG/J/vg8bHwXnEQRofx1UbQxtSPrUdvso++E2wz7BmHHaI4/B5PrOH8VghiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIg7RPH95+/7/Wm4GrjXGWTOJ4+ho9/HscI64xzoa/ffvy6eg7pNa+F1t1/xyulzw71gHGWDWj2yvHCbX3rHa/rrxpnBVPjeM0O4/Wfx8tXPn6cRcyL400bz9dcudo16xgWxztu7mqrwqA+xmxIP35P/9gSvnvAu4+zbC4zVo673L7bQT4y4BnjrGn1OO54tPVlvTOMxftY+rHCtVZfObiQOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEj/A1KSr3T6mcmeAAAAAElFTkSuQmCC">
+<meta name="apple-mobile-web-app-title" content="Dũng Factures">
+<style>
+:root{--bg:#eef1f5;--surface:#fff;--ink:#16202e;--muted:#667085;--line:#d9dfe7;--accent:#1f4fd8;--on-accent:#fff;--danger:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--surface:#18202b;--ink:#e8edf3;--muted:#93a0b2;--line:#2a3544;--accent:#6f93ff;--on-accent:#0f141b;--danger:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#0f141b;--surface:#18202b;--ink:#e8edf3;--muted:#93a0b2;--line:#2a3544;--accent:#6f93ff;--on-accent:#0f141b;--danger:#ff7b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:1.3rem;overflow-wrap:anywhere;margin:8px 0 2px;letter-spacing:-.02em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top select{width:auto;padding:8px 10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line);background:var(--surface)}
+.brand-txt{min-width:0}
+.brand-name{font-weight:700;font-size:1.05rem;letter-spacing:-.02em;line-height:1.15}
+.brand-sub{color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--muted);margin:0 0 16px}
+.total{display:flex;justify-content:space-between;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.total b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:14px 16px;cursor:pointer}
+.primary{background:var(--accent);color:var(--on-accent);font-weight:600;width:100%;display:block;text-align:center}
+.cam-btn{display:block;width:100%;padding:18px 16px;font-size:1.05rem;border-radius:12px;cursor:pointer;text-align:center;box-sizing:border-box}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.danger{background:transparent;color:var(--danger);border:1px solid var(--line)}
+.row{display:flex;gap:8px;margin:10px 0}
+.row>*{flex:1}
+input,select{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+label{display:block;margin:10px 0 4px;color:var(--muted);font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.card img.prev{width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:var(--bg)}
+.item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;width:100%;text-align:left;color:var(--ink)}
+.item img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none;background:var(--bg)}
+.item .t{flex:1;min-width:0}
+.item .t div:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t div:last-child{color:var(--muted);font-size:.85rem}
+.amt{font-variant-numeric:tabular-nums;font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:28px 8px}
+.hide{display:none}
+.how{white-space:pre-line;color:var(--ink);font-size:.92rem}
+.top .r{display:flex;gap:8px;align-items:center}
+.top .r button{padding:8px 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:var(--ink)}
+.opt input{width:auto;margin-top:4px}
+.opt b{display:block;font-weight:600}
+.opt small{display:block;color:var(--muted)}
+h2.st{margin:16px 0 4px;font-size:1.05rem}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:.9rem;margin:8px 0}
+.chk input{width:auto;margin-top:3px}
+.bn{border:1px solid var(--accent);border-radius:12px;padding:12px;margin-top:8px;background:var(--surface)}
+.msg{color:var(--muted);font-size:.9rem;margin-top:8px}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sum div{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.85rem;color:var(--muted)}
+.sum b{display:block;color:var(--ink);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.total{flex-wrap:wrap}
+.split{flex:1 1 100%;display:flex;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.split div{flex:1}
+.split b{display:block;font-size:1.05rem;color:var(--ink)}
+.split.hide{display:none}
+.split strong{display:block;color:var(--ink);margin-bottom:4px}
+.ln{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.total .ln b{display:inline;font-size:1rem}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums;border:1px solid var(--line)}
+th,td{padding:8px 6px;text-align:right;border:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink);font-weight:600;white-space:normal;vertical-align:bottom;background:var(--bg)}
+tfoot td{font-weight:700}
+.rep-period{font-size:.95rem;color:var(--muted);margin:4px 0 12px}
+.rep-sum{margin-top:18px}
+.rep-sum table{font-size:.85rem}
+.rep-sum th{background:var(--bg)}
+@media print{.top,.sub,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:0;box-shadow:none}table{border-color:#333}th,td{border-color:#333}th{background:#f5f5f5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand">
+      <img class="avatar" src="data:image/jpeg;base64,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" alt="Dũng" width="40" height="40">
+      <div class="brand-txt">
+        <div class="brand-name">Dũng</div>
+        <div class="brand-sub" data-i="titleShort">Factures taxis</div>
+      </div>
+    </div>
+    <div class="r"><button class="ghost" id="gear" data-i="settings">Réglages</button><select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="vi">Tiếng Việt</option></select></div>
+  </div>
+  <p class="sub hide" data-i="sub">Photographiez un justificatif, il reste sur votre iPhone.</p>
+
+  <section id="home">
+    <div class="total"><span data-i="total">Total archivé</span><b id="total">0,00 €</b>
+      <div class="split hide" id="split">
+        <div><strong data-i="rate10">Taux 10 %</strong>
+          <div class="ln"><span data-i="ttcS">Montant</span><b id="p10">0,00 €</b></div>
+          <div class="ln"><span data-i="vatS">TVA</span><b id="t10">0,00 €</b></div></div>
+        <div><strong data-i="rate20">Taux 20 %</strong>
+          <div class="ln"><span data-i="ttcS">Montant</span><b id="p20">0,00 €</b></div>
+          <div class="ln"><span data-i="vatS">TVA</span><b id="t20">0,00 €</b></div></div>
+      </div>
+      <div class="ln" style="flex:1 1 100%;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span data-i="vatTot">TVA totale</span><b id="tt">0,00 €</b></div>
+    </div>
+    <label class="chk" style="margin:0 0 12px"><input type="checkbox" id="vdet"><span data-i="vdet">Afficher le détail TVA 10 % et 20 %</span></label>
+
+    <!-- Un seul input SANS capture : iOS propose « Prendre une photo » + « Photothèque » (le plus fiable) -->
+    <div class="card" style="margin-bottom:12px;padding:12px">
+      <div style="font-weight:600;margin-bottom:10px" data-i="photo">Photographier une facture</div>
+      <div class="hide" style="color:var(--muted);font-size:.85rem;margin-bottom:8px">Caméra ou photothèque · OCR auto (fournisseur + montant)</div>
+      <label for="cam" class="cam-btn primary" data-i="chooseFile">Choisir le fichier</label>
+      <input id="cam" type="file" accept="image/*" class="hide">
+    </div>
+
+    <div class="row">
+      <select id="filter"><option value="">Toutes les catégories</option></select>
+      <button class="ghost" id="csv" data-i="csv">Copier le CSV</button>
+    </div>
+    <div class="row"><button class="ghost" id="rep-open" data-i="report">Relevé annuel</button></div>
+    <div id="bn" class="bn hide">
+      <div data-i="bnTxt">Facture enregistrée.</div>
+      <div class="msg" style="margin:6px 0">Copier aussi la photo vers Fichiers / un dossier ?</div>
+      <div class="row">
+        <button class="ghost" id="bn-no" data-i="later">Plus tard</button>
+        <button class="primary" id="bn-yes">Choisir l’emplacement</button>
+      </div>
+    </div>
+    <div id="msg" class="msg"></div>
+    <div id="dbg" class="hide" style="font-family:ui-monospace,Menlo,monospace;font-size:.75rem;white-space:pre-wrap;word-break:break-all;opacity:.85"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="settings" class="hide">
+    <div class="card">
+      <h2 class="st" style="margin-top:0" data-i="setTitle">Emplacement d’enregistrement</h2>
+      <p class="msg" style="margin:0 0 8px">Les factures restent toujours dans l’application. Vous pouvez en plus copier les photos vers l’app Fichiers ou un dossier de votre choix.</p>
+      <label class="opt"><input type="checkbox" id="ask-export"><span><b>Proposer de copier la photo après chaque enregistrement</b><small>Affiche un bouton pour choisir l’emplacement (Fichiers, iCloud, etc.).</small></span></label>
+      <div id="folder-block" class="hide" style="margin-top:8px">
+        <div class="msg">Ordinateur (Chrome / Edge) : dossier de copie automatique</div>
+        <div class="row"><button class="ghost" id="pick">Choisir un dossier</button><button class="ghost" id="clear-folder">Retirer</button></div>
+        <div class="msg" id="fname"></div>
+      </div>
+      <h2 class="st" data-i="dataTitle">Sauvegarde</h2>
+      <div class="row">
+        <button class="ghost" id="bk" data-i="bk">Sauvegarder</button>
+        <button class="ghost" id="rs" data-i="rs">Restaurer</button>
+        <input id="rst" type="file" accept=".json,application/json" class="hide">
+      </div>
+      <div class="row">
+        <button class="ghost" id="dl-app" data-i="dlApp">Télécharger l’appli (HTML)</button>
+      </div>
+      <h2 class="st" data-i="instTitle">Installer sur l’écran d’accueil</h2>
+      <div class="how" id="how"></div>
+      <div class="msg" data-i="instWarn"></div>
+      <div class="row"><button class="primary" id="s-back" data-i="back">Retour</button></div>
+    </div>
+  </section>
+
+  <section id="form" class="hide">
+    <div class="card">
+      <img class="prev" id="prev" alt="Aperçu de la facture">
+      <label for="f-sup" data-i="sup">Fournisseur</label><input id="f-sup" data-p="supPh" placeholder="Ex. EDF, Boulanger">
+      <div class="row">
+        <div><label for="f-date" data-i="date">Date</label><input id="f-date" type="date"></div>
+        <div><label for="f-amt" data-i="amt">Montant (€)</label><input id="f-amt" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+      </div>
+      <label for="f-rate" data-i="rate">Taux de TVA</label>
+      <select id="f-rate"><option value="10">10 %</option><option value="20">20 %</option><option value="mix" data-i="rMix">Mixte 10 % + 20 %</option></select>
+      <div class="msg hide" id="f-hint" data-i="mixHint"></div>
+      <div class="row">
+        <div><label for="f-b10" data-i="b10">Montant à 10 % (€)</label><input id="f-b10" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+        <div><label for="f-b20" data-i="b20">Montant à 20 % (€)</label><input id="f-b20" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+      </div>
+      <div class="sum" style="margin:8px 0 0"><div><span data-i="vat10">TVA 10 %</span><b id="f-v10">0,00 €</b></div><div><span data-i="vat20">TVA 20 %</span><b id="f-v20">0,00 €</b></div><div style="flex:1 1 100%"><span data-i="vatTot">TVA totale</span><b id="f-vt">0,00 €</b></div></div>
+      <div class="msg" id="f-err"></div>
+      <label for="f-cat" data-i="cat">Catégorie</label>
+      <select id="f-cat"></select>
+      <div class="row">
+        <button class="ghost" id="cancel" data-i="cancel">Annuler</button>
+        <button class="primary" id="save" data-i="save">Enregistrer</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="detail" class="hide">
+    <div class="card">
+      <img class="prev" id="d-img" alt="Facture archivée" style="max-height:60vh">
+      <h2 id="d-title" style="margin:12px 0 2px;font-size:1.2rem"></h2>
+      <div id="d-meta" class="msg"></div>
+      <div class="row">
+        <button class="ghost" id="back" data-i="back">Retour</button>
+        <button class="primary" id="edit" data-i="edit">Modifier</button>
+      </div>
+      <div class="row">
+        <button class="danger" id="del" data-i="del">Supprimer</button>
+        <button class="ghost" id="dsave" data-i="savePhoto">Enregistrer la photo</button>
+      </div>
+      <div id="d-confirm" class="row hide">
+        <button class="ghost" id="d-no" data-i="keep">Garder</button>
+        <button class="danger" id="d-yes" data-i="confirmDel">Confirmer la suppression</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="report" class="hide">
+    <div class="card">
+      <h2 class="st" style="margin-top:0" data-i="report">Relevé annuel</h2>
+      <div class="noprint">
+        <label for="r-year" data-i="year">Année</label><select id="r-year"></select>
+      </div>
+      <div id="r-period" class="rep-period"></div>
+      <div class="tw" style="margin-top:8px"><table id="r-tab"></table></div>
+      <div id="r-sum" class="rep-sum"></div>
+      <div id="r-msg" class="msg"></div>
+      <div class="row noprint">
+        <button class="ghost" id="r-copy" data-i="csv">Copier le CSV</button>
+        <button class="primary" id="r-file" data-i="fileCsv">Enregistrer (CSV)</button>
+      </div>
+      <div class="row noprint">
+        <button class="ghost" id="r-print" data-i="print">Imprimer / PDF</button>
+        <button class="ghost" id="r-back" data-i="back">Retour</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const I18N={
+fr:{loc:"fr-FR",title:"Dũng Factures",titleShort:"Factures taxis",sub:"Photographiez un justificatif, il reste sur votre iPhone.",total:"Total archivé",photo:"Photographier une facture",chooseFile:"Choisir le fichier",csv:"Copier le CSV",allCats:"Toutes les catégories",
+sup:"Fournisseur",supPh:"Ex. EDF, Boulanger",date:"Date",amt:"Montant (€)",cat:"Catégorie",cancel:"Annuler",save:"Enregistrer",back:"Retour",edit:"Modifier",del:"Supprimer",keep:"Garder",confirmDel:"Confirmer la suppression",
+empty:"Aucune facture pour le moment. Touchez le bouton bleu pour commencer.",noname:"Sans nom",savedOn:"Enregistrée le {d} à {h}",
+errPhoto:"Impossible de lire cette photo. Réessayez.",errSave:"Enregistrement impossible: stockage plein ou bloqué.",tempSave:"Enregistré temporairement seulement: ce navigateur bloque le stockage.",errDel:"Suppression impossible.",
+csvOk:"CSV copié. Collez-le dans Notes, Mail ou Numbers.",csvNo:"Copie refusée par le navigateur.",noStore:"Stockage local indisponible: les factures seront perdues à la fermeture.",errRead:"Lecture impossible.",
+ocrStart:"Reconnaissance du texte…",ocrOk:"Texte reconnu. Vérifiez fournisseur et montant.",ocrFail:"Reconnaissance impossible (réseau ou mémoire). Saisissez manuellement.",ocrFirst:"Premier usage : téléchargement du modèle OCR (~5 Mo)…",
+settings:"Réglages",instTitle:"Installer sur l’écran d’accueil",instBody:"1. Ouvrez cette page dans Safari (pas dans l’app Claude).\n2. Touchez Partager, puis « Sur l’écran d’accueil ».\n3. Touchez Ajouter: l’appli s’ouvre en plein écran.\nAndroid: menu ⋮ puis « Ajouter à l’écran d’accueil ».",instWarn:"Important: l’appli installée a son propre stockage. Sauvegardez d’abord vos factures (bouton Sauvegarder), puis restaurez-les dans l’appli installée.",instDone:"Vous utilisez déjà l’appli installée.",setTitle:"Emplacement d’enregistrement",dBrowser:"Dans l’application seulement",dBrowserH:"Les factures restent dans ce navigateur.",dAsk:"Dans Fichiers, dossier choisi à chaque facture",dAskH:"Après chaque facture, un bouton ouvre le menu de l’iPhone pour choisir le dossier.",dFolder:"Dans un dossier fixe",dFolderH:"Ordinateur (Chrome, Edge). Non disponible sur iPhone.",pick:"Choisir le dossier",noFolder:"Aucun dossier choisi",folderOk:"Copie enregistrée dans le dossier.",folderErr:"Copie dans le dossier impossible. Rechoisissez le dossier dans Réglages.",dataTitle:"Sauvegarde",
+vat10:"TVA 10 %",vat20:"TVA 20 %",vat10e:"TVA 10 % (€)",vat20e:"TVA 20 % (€)",vatErr:"La TVA dépasse le montant total.",b10:"Montant à 10 % (€)",b20:"Montant à 20 % (€)",rate:"Taux de TVA",vatTot:"TVA totale",part10:"Part à 10 %",part20:"Part à 20 %",vdet:"Afficher le détail TVA 10 % et 20 %",rate10:"Taux 10 %",rate20:"Taux 20 %",ttcS:"Montant",vatS:"TVA",mixHint:"Mixte : saisissez le montant à 20 % (ou à 10 %), l’autre part se calcule automatiquement.",rMix:"Mixte 10 % + 20 %",rNone:"Sans TVA",p10:"Part TTC à 10 % (€), le reste est à 20 %",vatLine:"TVA 10 % : {a} · TVA 20 % : {b}",report:"Relevé annuel",year:"Année",month:"Mois",ttc:"TTC",ht:"HT",nb:"Nb",totalRow:"Total",repTitle:"Relevé annuel {y}",repNone:"Aucune facture pour {y}.",fileCsv:"Enregistrer (CSV)",repOk:"Relevé prêt. Choisissez Enregistrer dans Fichiers.",repErr:"Création du relevé impossible.",print:"Imprimer / PDF",period:"Période du 01/01/{y} au 31/12/{y}",baseHt:"Base HT",mtTva:"Montant TVA",mtTtc:"Montant TTC",tauxTva:"Taux TVA",
+bnTxt:"Facture enregistrée.",later:"Plus tard",savePhoto:"Enregistrer la photo",photoOk:"Photo envoyée. Choisissez le dossier dans Fichiers.",photoErr:"Enregistrement de la photo impossible.",
+bk:"Sauvegarder",rs:"Restaurer",dlApp:"Télécharger l’appli (HTML)",bkNone:"Aucune facture à sauvegarder.",bkOk:"Sauvegarde créée. Choisissez Enregistrer dans Fichiers.",bkErr:"Sauvegarde impossible sur cet appareil.",rsOk:"{n} facture(s) restaurée(s), {m} déjà présente(s).",rsBad:"Fichier de sauvegarde invalide.",
+csvHead:["Date","Fournisseur","Catégorie","Montant","TVA 10 %","TVA 20 %","Enregistrée le"],
+cats:{"Énergie":"Énergie","Nourriture":"Nourriture","Carburant":"Carburant","Courses":"Courses","Santé":"Santé","Transport":"Transport","Logement":"Logement","Travail":"Travail","Vêtement":"Vêtement","Pièces détachées":"Pièces détachées","Entretien véhicule":"Entretien véhicule","Autre":"Autre"}},
+vi:{loc:"vi-VN",title:"Dũng Factures",titleShort:"Hóa đơn taxi",sub:"Chụp ảnh chứng từ, ảnh được lưu ngay trên iPhone của bạn.",total:"Tổng đã lưu",photo:"Chụp hóa đơn",chooseFile:"Chọn tệp",csv:"Sao chép CSV",allCats:"Tất cả danh mục",
+sup:"Nhà cung cấp",supPh:"VD: EDF, Boulanger",date:"Ngày",amt:"Số tiền (€)",cat:"Danh mục",cancel:"Hủy",save:"Lưu",back:"Quay lại",edit:"Sửa",del:"Xóa",keep:"Giữ lại",confirmDel:"Xác nhận xóa",
+empty:"Chưa có hóa đơn nào. Nhấn nút màu xanh để bắt đầu.",noname:"Không tên",savedOn:"Đã lưu lúc {h} ngày {d}",
+errPhoto:"Không đọc được ảnh này. Vui lòng thử lại.",errSave:"Không thể lưu: bộ nhớ đầy hoặc bị chặn.",tempSave:"Chỉ lưu tạm thời: trình duyệt này chặn bộ nhớ.",errDel:"Không thể xóa.",
+csvOk:"Đã sao chép CSV. Dán vào Ghi chú, Mail hoặc Numbers.",csvNo:"Trình duyệt từ chối sao chép.",noStore:"Bộ nhớ cục bộ không khả dụng: hóa đơn sẽ mất khi đóng ứng dụng.",errRead:"Không thể đọc dữ liệu.",
+ocrStart:"Đang nhận dạng văn bản…",ocrOk:"Đã nhận dạng. Hãy kiểm tra nhà cung cấp và số tiền.",ocrFail:"Không nhận dạng được (mạng hoặc bộ nhớ). Hãy nhập thủ công.",ocrFirst:"Lần đầu: tải mô hình OCR (~5 Mo)…",
+settings:"Cài đặt",instTitle:"Cài vào màn hình chính",instBody:"1. Mở trang này trong Safari (không phải trong ứng dụng Claude).\n2. Nhấn Chia sẻ, rồi « Thêm vào MH chính ».\n3. Nhấn Thêm: ứng dụng sẽ mở toàn màn hình.\nAndroid: menu ⋮ rồi « Thêm vào màn hình chính ».",instWarn:"Lưu ý: ứng dụng đã cài có bộ nhớ riêng. Hãy sao lưu hóa đơn trước (nút Sao lưu), rồi khôi phục trong ứng dụng đã cài.",instDone:"Bạn đang dùng ứng dụng đã cài.",setTitle:"Nơi lưu dữ liệu",dBrowser:"Chỉ trong ứng dụng",dBrowserH:"Hóa đơn chỉ lưu trong trình duyệt này.",dAsk:"Trong Tệp, chọn thư mục mỗi lần",dAskH:"Sau mỗi hóa đơn, một nút mở menu của iPhone để chọn thư mục.",dFolder:"Trong một thư mục cố định",dFolderH:"Máy tính (Chrome, Edge). Không có trên iPhone.",pick:"Chọn thư mục",noFolder:"Chưa chọn thư mục",folderOk:"Đã lưu bản sao vào thư mục.",folderErr:"Không thể sao chép vào thư mục. Hãy chọn lại thư mục trong Cài đặt.",dataTitle:"Sao lưu",
+vat10:"VAT 10 %",vat20:"VAT 20 %",vat10e:"VAT 10 % (€)",vat20e:"VAT 20 % (€)",vatErr:"VAT vượt quá tổng số tiền.",b10:"Số tiền ở mức 10 % (€)",b20:"Số tiền ở mức 20 % (€)",rate:"Thuế suất VAT",vatTot:"Tổng VAT",part10:"Phần 10 %",part20:"Phần 20 %",vdet:"Hiện chi tiết VAT 10 % và 20 %",rate10:"Mức 10 %",rate20:"Mức 20 %",ttcS:"Số tiền",vatS:"VAT",mixHint:"Hỗn hợp: nhập số tiền ở mức 20 % (hoặc 10 %), phần còn lại tự tính.",rMix:"Hỗn hợp 10 % + 20 %",rNone:"Không VAT",p10:"Phần TTC ở mức 10 % (€), phần còn lại 20 %",vatLine:"VAT 10 %: {a} · VAT 20 %: {b}",report:"Báo cáo năm",year:"Năm",month:"Tháng",ttc:"Tổng (TTC)",ht:"Chưa thuế (HT)",nb:"SL",totalRow:"Tổng",repTitle:"Báo cáo năm {y}",repNone:"Không có hóa đơn cho {y}.",fileCsv:"Lưu (CSV)",repOk:"Báo cáo đã sẵn sàng. Chọn Lưu vào Tệp.",repErr:"Không thể tạo báo cáo.",print:"In / PDF",period:"Kỳ từ 01/01/{y} đến 31/12/{y}",baseHt:"Cơ sở HT",mtTva:"Số tiền VAT",mtTtc:"Số tiền TTC",tauxTva:"Thuế suất VAT",
+bnTxt:"Đã lưu hóa đơn.",later:"Để sau",savePhoto:"Lưu ảnh",photoOk:"Đã gửi ảnh. Hãy chọn thư mục trong Tệp.",photoErr:"Không thể lưu ảnh.",
+bk:"Sao lưu",rs:"Khôi phục",dlApp:"Tải ứng dụng (HTML)",bkNone:"Không có hóa đơn để sao lưu.",bkOk:"Đã tạo bản sao lưu. Chọn Lưu vào Tệp.",bkErr:"Không thể sao lưu trên thiết bị này.",rsOk:"Đã khôi phục {n} hóa đơn, {m} hóa đơn đã có sẵn.",rsBad:"Tệp sao lưu không hợp lệ.",
+csvHead:["Ngày","Nhà cung cấp","Danh mục","Số tiền","VAT 10 %","VAT 20 %","Đã lưu lúc"],
+cats:{"Énergie":"Năng lượng","Nourriture":"Thực phẩm","Carburant":"Nhiên liệu","Courses":"Đi chợ","Santé":"Sức khỏe","Transport":"Đi lại","Logement":"Nhà ở","Travail":"Công việc","Vêtement":"Quần áo","Pièces détachées":"Phụ tùng","Entretien véhicule":"Bảo dưỡng xe","Autre":"Khác"}}
+};
+let LANG="fr";
+try{const sv=localStorage.getItem("lang");if(sv&&I18N[sv])LANG=sv;else if((navigator.language||"").toLowerCase().startsWith("vi"))LANG="vi"}catch(e){}
+const tr=k=>I18N[LANG][k];
+const tc=c=>I18N[LANG].cats[c]||c;
+const hm=d=>new Date(d).toLocaleTimeString(tr("loc"),{hour:"2-digit",minute:"2-digit"});
+const CATS=["Énergie","Nourriture","Carburant","Courses","Santé","Transport","Logement","Travail","Vêtement","Pièces détachées","Entretien véhicule","Autre"];
+const $=id=>document.getElementById(id);
+let db,pending=null,current=null,mem=[];
+
+let mode="mem",editing=null;
+async function put(rec){
+  if(mode==="idb"){await new Promise((res,rej)=>{const t=db.transaction("inv","readwrite");t.objectStore("inv").put(rec);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+  else if(mode==="ls")lsSet(lsGet().map(x=>x.id===rec.id?rec:x));
+  else mem=mem.map(x=>x.id===rec.id?rec:x)}
+function openDB(){return new Promise((res,rej)=>{
+  try{const r=indexedDB.open("factures",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("inv",{keyPath:"id",autoIncrement:true});
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error("blocked"))}catch(e){rej(e)}})}
+function req(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function lsGet(){try{return JSON.parse(localStorage.getItem("factures")||"[]")}catch(e){return []}}
+function lsSet(a){localStorage.setItem("factures",JSON.stringify(a))}
+async function all(){
+  let r=[];
+  if(mode==="idb"){r=await req(db.transaction("inv").objectStore("inv").getAll())}
+  else if(mode==="ls"){r=lsGet()}else r=mem;
+  return r.slice().sort((a,b)=>b.date.localeCompare(a.date))}
+async function add(rec){
+  if(mode==="idb"){await new Promise((res,rej)=>{const t=db.transaction("inv","readwrite");t.objectStore("inv").add(rec);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+  else if(mode==="ls"){rec.id=Date.now();const a=lsGet();a.push(rec);lsSet(a)}
+  else{rec.id=Date.now();mem.push(rec)}}
+async function del(id){
+  if(mode==="idb"){await new Promise((res,rej)=>{const t=db.transaction("inv","readwrite");t.objectStore("inv").delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+  else if(mode==="ls")lsSet(lsGet().filter(x=>x.id!==id));
+  else mem=mem.filter(x=>x.id!==id)}
+const toURL=b=>new Promise((res,rej)=>{
+  if(!b){rej(new Error("no blob"));return}
+  try{
+    const r=new FileReader();
+    r.onload=()=>{
+      if(typeof r.result==="string"&&r.result.length>50)res(r.result);
+      else rej(new Error("empty dataurl"));
+    };
+    r.onerror=()=>rej(r.error||new Error("filereader"));
+    r.readAsDataURL(b);
+  }catch(e){rej(e)}
+});
+
+const fts=x=>x?tr("savedOn").replace("{d}",new Date(x).toLocaleDateString(tr("loc"),{day:"numeric",month:"short",year:"numeric"})).replace("{h}",hm(x)):"";
+const eur=n=>n.toLocaleString(tr("loc"),{style:"currency",currency:"EUR"});
+const fdate=d=>new Date(d+"T12:00:00").toLocaleDateString(tr("loc"),{day:"numeric",month:"short",year:"numeric"});
+function show(id){["home","form","detail","settings","report"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+
+function isHeic(file){
+  if(!file)return false;
+  const t=(file.type||"").toLowerCase();
+  const n=(file.name||"").toLowerCase();
+  return t.indexOf("heic")>=0||t.indexOf("heif")>=0||n.endsWith(".heic")||n.endsWith(".heif");
+}
+// Compression légère pour éviter le crash mémoire iOS (Safari tue l'onglet sinon)
+function compress(file){return new Promise((res,rej)=>{
+  if(!file){rej(new Error("no file"));return}
+  const MAX=800;      // côté max en pixels
+  const QUALITY=0.55; // JPEG
+  const done=(b)=>{
+    if(b&&b.size>200)res(b);
+    else rej(new Error("compress empty"));
+  };
+  const fromBitmap=(bmp)=>{
+    try{
+      const w=bmp.width||1,h=bmp.height||1;
+      const k=Math.min(1,MAX/Math.max(w,h));
+      const cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
+      const c=document.createElement("canvas");
+      c.width=cw;c.height=ch;
+      const ctx=c.getContext("2d",{alpha:false,willReadFrequently:false});
+      if(!ctx){try{bmp.close&&bmp.close()}catch(e){}rej(new Error("no ctx"));return}
+      ctx.fillStyle="#fff";ctx.fillRect(0,0,cw,ch);
+      ctx.drawImage(bmp,0,0,cw,ch);
+      try{bmp.close&&bmp.close()}catch(e){}
+      if(c.toBlob){
+        c.toBlob(b=>{
+          // libérer le canvas
+          c.width=0;c.height=0;
+          done(b);
+        },"image/jpeg",QUALITY);
+      }else{
+        try{
+          const data=c.toDataURL("image/jpeg",QUALITY);
+          c.width=0;c.height=0;
+          const bin=atob(data.split(",")[1]||"");
+          const arr=new Uint8Array(bin.length);
+          for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+          done(new Blob([arr],{type:"image/jpeg"}));
+        }catch(e){rej(e)}
+      }
+    }catch(e){try{bmp.close&&bmp.close()}catch(e2){}rej(e)}
+  };
+  // 1) createImageBitmap avec redimensionnement natif (le moins gourmand en RAM)
+  if(typeof createImageBitmap==="function"){
+    const opts={resizeWidth:MAX,resizeHeight:MAX,resizeQuality:"low"};
+    createImageBitmap(file,opts).then(fromBitmap).catch(()=>{
+      createImageBitmap(file).then(fromBitmap).catch(()=>{
+        // 2) Image classique
+        const img=new Image();
+        const u=URL.createObjectURL(file);
+        const t=setTimeout(()=>{URL.revokeObjectURL(u);rej(new Error("timeout"))},10000);
+        img.onload=()=>{clearTimeout(t);fromBitmap(img);URL.revokeObjectURL(u)};
+        img.onerror=()=>{clearTimeout(t);URL.revokeObjectURL(u);rej(new Error("img error"))};
+        img.src=u;
+      });
+    });
+    return;
+  }
+  // 3) Anciens navigateurs
+  try{
+    const img=new Image();
+    const u=URL.createObjectURL(file);
+    const t=setTimeout(()=>{URL.revokeObjectURL(u);rej(new Error("timeout"))},10000);
+    img.onload=()=>{clearTimeout(t);fromBitmap(img);URL.revokeObjectURL(u)};
+    img.onerror=()=>{clearTimeout(t);URL.revokeObjectURL(u);rej(new Error("img error"))};
+    img.src=u;
+  }catch(e){rej(e)}
+})}
+
+async function render(){
+  const f=$("filter").value,items=(await all()).filter(i=>!f||i.cat===f);
+  $("total").textContent=eur(items.reduce((s,i)=>s+i.amt,0));
+  $("t10").textContent=eur(items.reduce((s,i)=>s+vatOf(i).a,0));$("t20").textContent=eur(items.reduce((s,i)=>s+vatOf(i).b,0));$("tt").textContent=eur(items.reduce((s,i)=>s+vatOf(i).a+vatOf(i).b,0));
+  let p10=0,p20=0;items.forEach(i=>{const b=baseOf(i);p10+=b.x;p20+=b.y});
+  $("p10").textContent=eur(p10);$("p20").textContent=eur(p20);
+  const L=$("list");L.innerHTML="";
+  if(!items.length){L.innerHTML='<div class="empty"></div>';L.firstChild.textContent=tr("empty");return}
+  items.forEach(i=>{
+    const b=document.createElement("button");b.className="item";
+    const im=document.createElement("img");im.alt="";im.src=i.img;
+    const t=document.createElement("div");t.className="t";
+    const a=document.createElement("div");a.textContent=i.sup||tr("noname");
+    const m=document.createElement("div");m.textContent=fdate(i.date)+" – "+tc(i.cat)+(i.ts?" – "+hm(i.ts):"");
+    const vw=vatOf(i),vd=document.createElement("div");vd.style.cssText="white-space:pre-line;font-size:.78rem;font-weight:400;overflow:visible;margin-top:2px";
+    vd.textContent=(VDET?tr("vat10")+" : "+eur(vw.a)+"\n"+tr("vat20")+" : "+eur(vw.b)+"\n":"")+tr("vatTot")+" : "+eur(vw.a+vw.b);m.append(vd);
+    t.append(a,m);
+    const p=document.createElement("div");p.className="amt";p.textContent=eur(i.amt);
+    b.append(im,t,p);b.onclick=()=>detail(i);L.append(b)})}
+
+function detail(i){
+  current=i;$("d-img").src=i.img;
+  $("d-title").textContent=(i.sup||tr("noname"))+" · "+eur(i.amt);
+  $("d-meta").textContent=fdate(i.date)+" – "+tc(i.cat)+(i.ts?"\n"+fts(i.ts):"")+"\n"+(VDET?tr("vatLine").replace("{a}",eur(vatOf(i).a)).replace("{b}",eur(vatOf(i).b))+"\n":"")+tr("vatTot")+" : "+eur(vatOf(i).a+vatOf(i).b);$("d-meta").style.whiteSpace="pre-line";
+  $("d-confirm").classList.add("hide");show("detail")}
+
+function dbg(t){
+  try{
+    const el=$("dbg");
+    if(!el)return;
+    const line=new Date().toLocaleTimeString()+"  "+t;
+    el.textContent=(el.textContent?el.textContent+"\n":"")+line;
+    // garder les 12 dernières lignes
+    const lines=el.textContent.split("\n");
+    if(lines.length>12)el.textContent=lines.slice(-12).join("\n");
+  }catch(e){}
+}
+
+// --- OCR (Tesseract.js) : extraction fournisseur + montant ---
+let ocrWorker=null, ocrReady=false;
+async function getOcrWorker(){
+  if(ocrWorker)return ocrWorker;
+  if(typeof Tesseract==="undefined")throw new Error("Tesseract non chargé");
+  dbg("init OCR worker (fra)…");
+  $("msg").textContent=tr("ocrFirst");
+  ocrWorker=await Tesseract.createWorker("fra",1,{
+    logger:m=>{
+      if(m.status==="recognizing text")dbg("OCR "+Math.round((m.progress||0)*100)+"%");
+      else if(m.status==="loading language traineddata")dbg("chargement modèle…");
+    }
+  });
+  ocrReady=true;
+  dbg("OCR worker prêt");
+  return ocrWorker;
+}
+function normalizeAmt(s){
+  // FR: 1.234,56 ou 1234,56 ou 1 234,56 → float
+  let t=String(s).replace(/\s/g,"").replace(/[€EUR]/gi,"").trim();
+  if(/\d+\.\d{3},\d{2}$/.test(t))t=t.replace(/\./g,"").replace(",",".");
+  else if(/\d+,\d{2}$/.test(t))t=t.replace(",",".");
+  else if(/\d+\.\d{2}$/.test(t)){/* ok */}
+  else t=t.replace(",",".");
+  const v=parseFloat(t);
+  return isNaN(v)?0:v;
+}
+function parseInvoiceText(text){
+  if(!text||typeof text!=="string")return{};
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>1);
+  const full=text.replace(/\s+/g," ");
+  // --- Montant TTC (le plus grand plausible, prioritaire près des mots-clés) ---
+  const keywords=/(total|ttc|montant|à\s*payer|net\s*à\s*payer|somme|amount|total\s*ttc|montant\s*ttc|prix\s*ttc)/i;
+  let candidates=[];
+  const numRe=/(\d{1,5}(?:[ .]\d{3})*[.,]\d{2}|\d+[.,]\d{2})/g;
+  let m;
+  while((m=numRe.exec(text))!==null){
+    const v=normalizeAmt(m[1]);
+    if(v<0.5||v>99999)continue;
+    const ctx=text.slice(Math.max(0,m.index-40),m.index+m[0].length+10);
+    const score=(keywords.test(ctx)?30:0)+(v>5?10:0)+(ctx.toLowerCase().includes("€")||ctx.toLowerCase().includes("eur")?15:0);
+    candidates.push({v,score,raw:m[1],pos:m.index});
+  }
+  candidates.sort((a,b)=>b.score-a.score||b.v-a.v);
+  let amt=candidates.length?candidates[0].v:0;
+  // si plusieurs avec même score élevé, prendre le max
+  if(candidates.length>1&&candidates[0].score===candidates[1].score){
+    const top=candidates.filter(c=>c.score===candidates[0].score);
+    amt=Math.max(...top.map(c=>c.v));
+  }
+  // --- Fournisseur (premières lignes « propres ») ---
+  const skip=/^(facture|reçu|ticket|caisse|date|n[°o]|siret|siren|tva|tel|tél|www\.|http|@|€|\d{2}[\/.-]\d{2})/i;
+  let sup="";
+  for(const l of lines.slice(0,8)){
+    if(l.length<3||l.length>60)continue;
+    if(skip.test(l))continue;
+    if(/^\d+[.,]\d{2}/.test(l))continue;
+    if(/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}/.test(l))continue;
+    if(/^[\d\s.,€]+$/.test(l))continue;
+    // préfère les lignes en majuscules ou avec lettres
+    if(/[A-Za-zÀ-ÿ]{3,}/.test(l)){sup=l.replace(/\s{2,}/g," ").trim();break}
+  }
+  // --- Date (JJ/MM/AAAA ou JJ-MM-AAAA) ---
+  let date="";
+  const dRe=/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\b/;
+  const dm=text.match(dRe);
+  if(dm){
+    let d=+dm[1],mo=+dm[2],y=+dm[3];
+    if(y<100)y+=2000;
+    if(d>=1&&d<=31&&mo>=1&&mo<=12&&y>=2000&&y<=2100){
+      date=y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    }
+  }
+  return{sup,amt:amt>0?Math.round(amt*100)/100:0,date};
+}
+
+async function handleImageFile(file){
+  const heic=isHeic(file);
+  dbg("fichier: "+(file?(file.name||"sans nom")+" / "+(file.type||"?")+" / "+Math.round((file.size||0)/1024)+" Ko"+(heic?" HEIC":""):"aucun"));
+  if(!file){
+    $("msg").textContent=LANG==="vi"?"Không có ảnh được chọn.":"Aucune photo sélectionnée.";
+    return;
+  }
+  $("msg").textContent=LANG==="vi"?"Đang xử lý ảnh…":"Traitement de la photo…";
+  // Ne jamais garder le fichier original plein (crash mémoire iOS)
+  try{
+    dbg(heic?"HEIC → JPEG léger…":"compression légère…");
+    const out=await compress(file);
+    pending=out;
+    dbg("ok ≈ "+Math.round((pending.size||0)/1024)+" Ko");
+    try{if($("prev").src&&$("prev").src.startsWith("blob:"))URL.revokeObjectURL($("prev").src)}catch(e){}
+    $("prev").src=URL.createObjectURL(pending);
+    editing=null;
+    $("f-sup").value="";
+    $("f-amt").value="";
+    $("f-rate").value=defRate();
+    $("f-b10").value="";
+    $("f-b20").value="";
+    showVat();
+    $("f-err").textContent="";
+    $("f-date").value=new Date().toISOString().slice(0,10);
+    show("form");
+    dbg("formulaire ouvert");
+
+    // OCR automatique
+    $("msg").textContent=tr("ocrStart");
+    try{
+      const worker=await getOcrWorker();
+      const {data:{text}}=await worker.recognize(pending);
+      dbg("OCR texte: "+(text||"").slice(0,180).replace(/\n/g," | "));
+      const p=parseInvoiceText(text||"");
+      if(p.sup){$("f-sup").value=p.sup;dbg("fournisseur: "+p.sup)}
+      if(p.amt>0){
+        $("f-amt").value=String(p.amt).replace(".",",");
+        splitBy(p.amt);
+        dbg("montant: "+p.amt);
+      }
+      if(p.date)$("f-date").value=p.date;
+      $("msg").textContent=tr("ocrOk");
+    }catch(ocrErr){
+      dbg("OCR fail: "+(ocrErr&&ocrErr.message?ocrErr.message:ocrErr));
+      $("msg").textContent=tr("ocrFail");
+    }
+  }catch(err){
+    pending=null;
+    dbg("ERREUR photo: "+(err&&err.message?err.message:err));
+    $("msg").textContent=tr("errPhoto")+" (mémoire / format)";
+  }
+}
+$("cam").onchange=async function(e){
+  dbg("sélection photo");
+  const files=e.target.files;
+  const file=files&&files[0];
+  await handleImageFile(file);
+  // Reset après traitement pour permettre de resélectionner la même photo
+  setTimeout(()=>{try{e.target.value=""}catch(err){}},500);
+};
+$("cancel").onclick=()=>{pending=null;editing=null;show("home")};
+$("save").onclick=async()=>{
+  dbg("clic Enregistrer, mode="+mode+", pending="+(pending?"oui":"non"));
+  const amt=parseFloat(String($("f-amt").value||"").replace(",","."));
+  $("f-err").textContent="";
+  $("msg").textContent="";
+  if(isNaN(amt)||amt<=0){
+    $("f-err").textContent=LANG==="vi"?"Vui lòng nhập số tiền hợp lệ.":"Veuillez saisir un montant valide.";
+    $("f-amt").focus();
+    dbg("montant invalide");
+    return;
+  }
+  if(!editing&&!pending){
+    $("f-err").textContent=tr("errPhoto");
+    dbg("pas de photo en attente");
+    return;
+  }
+  if(!$("f-date").value){
+    $("f-err").textContent=LANG==="vi"?"Vui lòng chọn ngày.":"Veuillez indiquer la date.";
+    $("f-date").focus();
+    return;
+  }
+  showVat();
+  $("msg").textContent=LANG==="vi"?"Đang lưu…":"Enregistrement…";
+  let savedLocal=null;
+  const wasNew=!editing;
+  try{
+    const rec={sup:$("f-sup").value.trim(),date:$("f-date").value,amt,cat:$("f-cat").value,v10:VAT.a,v20:VAT.b,b10:num("f-b10"),b20:num("f-b20")};
+    if(editing){
+      rec.id=editing.id;rec.img=editing.img;rec.ts=editing.ts;
+      dbg("mise à jour id="+rec.id);
+      await put(rec);
+      savedLocal=rec;
+    }else{
+      dbg("conversion base64…");
+      let dataUrl;
+      try{
+        dataUrl=await toURL(pending);
+      }catch(e){
+        dbg("toURL fail, retry FileReader");
+        dataUrl=await new Promise((res,rej)=>{
+          const r=new FileReader();
+          r.onload=()=>res(r.result);
+          r.onerror=()=>rej(r.error);
+          r.readAsDataURL(pending);
+        });
+      }
+      if(!dataUrl||typeof dataUrl!=="string"||dataUrl.length<100)throw new Error("img vide");
+      dbg("base64 ok, "+Math.round(dataUrl.length/1024)+" Ko");
+      rec.img=dataUrl;
+      rec.ts=new Date().toISOString();
+      try{
+        await add(rec);
+        dbg("add ok (mode="+mode+")");
+      }catch(e){
+        dbg("add fail: "+(e&&e.message?e.message:e)+" → fallback");
+        if(mode==="idb"){
+          mode="ls";
+          try{await add(rec);dbg("add ls ok")}catch(e2){mode="mem";await add(rec);dbg("add mem ok")}
+        }else if(mode==="ls"){
+          mode="mem";
+          await add(rec);
+          dbg("add mem ok");
+        }else throw e;
+      }
+      savedLocal=rec;
+    }
+  }catch(err){
+    dbg("ERREUR save: "+(err&&err.message?err.message:err));
+    console&&console.error&&console.error(err);
+    $("msg").textContent=tr("errSave");
+    $("f-err").textContent=tr("errSave")+(err&&err.message?" ("+err.message+")":"");
+    return;
+  }
+  pending=null;editing=null;
+  try{await render()}catch(e){dbg("render err: "+e)}
+  show("home");
+  if(mode==="mem")$("msg").textContent=tr("tempSave");
+  else $("msg").textContent=LANG==="vi"?"Đã lưu.":"Facture enregistrée.";
+  // Copie optionnelle vers Fichiers / dossier
+  if(wasNew&&savedLocal){
+    savedRec=savedLocal;
+    if(ASK_EXPORT)$("bn").classList.remove("hide");
+    else $("bn").classList.add("hide");
+    // Dossier fixe (Chrome/Edge)
+    if(folderHandle){
+      try{await writeToFolder(folderHandle,savedLocal);$("msg").textContent=(LANG==="vi"?"Đã lưu + sao chép thư mục.":"Facture enregistrée et copiée dans le dossier.")}
+      catch(e){dbg("folder copy fail: "+e)}
+    }
+  }else{
+    $("bn").classList.add("hide");
+    savedRec=null;
+  }
+};
+$("edit").onclick=()=>{
+  editing=current;$("prev").src=current.img;
+  $("f-sup").value=current.sup;$("f-date").value=current.date;
+  $("f-amt").value=current.amt;$("f-cat").value=current.cat;$("f-err").textContent="";
+  const bs=baseOf(current);$("f-b10").value=fx(bs.x);$("f-b20").value=fx(bs.y);
+  setRate(num("f-b10"),num("f-b20"));showVat();
+  show("form")};
+$("back").onclick=()=>show("home");
+$("del").onclick=()=>$("d-confirm").classList.remove("hide");
+$("d-no").onclick=()=>$("d-confirm").classList.add("hide");
+$("d-yes").onclick=async()=>{try{await del(current.id)}catch(e){$("msg").textContent=tr("errDel")}
+  await render();show("home")};
+$("filter").onchange=render;
+$("csv").onclick=async()=>{
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[tr("csvHead"),...(await all()).map(i=>[i.date,i.sup,tc(i.cat),i.amt.toFixed(2),vatOf(i).a.toFixed(2),vatOf(i).b.toFixed(2),i.ts?new Date(i.ts).toLocaleString(tr("loc")):""])];
+  const txt=rows.map(r=>r.map(q).join(";")).join("\n");
+  try{await navigator.clipboard.writeText(txt);$("msg").textContent=tr("csvOk")}
+  catch(e){$("msg").textContent=tr("csvNo")}};
+
+let DL=null;
+try{if(window.claude&&claude.use)claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}
+async function sendFile(file){
+  if(DL){await DL.save({filename:file.name,data:file});return}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+  const u=URL.createObjectURL(file),a=document.createElement("a");a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function dataToFile(u,name){const p=u.split(","),mime=(p[0].match(/:(.*?);/)||[,"image/jpeg"])[1],bin=atob(p[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new File([a],name,{type:mime})}
+const photoName=r=>((r.date||"")+"_"+(r.sup||"facture")+"_"+r.amt.toFixed(2)+".jpg").replace(/[\\\/:*?"<>|\s]+/g,"_");
+let savedRec=null;
+let ASK_EXPORT=false;
+try{ASK_EXPORT=localStorage.getItem("askExport")==="1"}catch(e){}
+let folderHandle=null;
+const canDir=typeof window.showDirectoryPicker==="function";
+function cfgDB(){return new Promise((res,rej)=>{const r=indexedDB.open("factures_cfg",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function cfgSet(k,v){const d=await cfgDB();return new Promise((res,rej)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function cfgGet(k){const d=await cfgDB();return new Promise((res,rej)=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function loadFolder(){
+  if(!canDir)return;
+  try{
+    const h=await cfgGet("dir");
+    if(!h){folderHandle=null;return}
+    if(h.queryPermission){
+      let p=await h.queryPermission({mode:"readwrite"});
+      if(p!=="granted"&&h.requestPermission)p=await h.requestPermission({mode:"readwrite"});
+      if(p!=="granted"){folderHandle=null;return}
+    }
+    folderHandle=h;
+  }catch(e){folderHandle=null}
+}
+async function writeFile(h,name,blob){const fh=await h.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close()}
+async function writeToFolder(h,rec){
+  await writeFile(h,photoName(rec),dataToFile(rec.img,photoName(rec)));
+  const items=(await all()).map(({id,...r})=>r);
+  await writeFile(h,"factures.json",new Blob([JSON.stringify({app:"factures",version:1,exported:new Date().toISOString(),items})],{type:"application/json"}))}
+function showFolderName(){
+  const el=$("fname");if(!el)return;
+  el.textContent=folderHandle?(folderHandle.name||"✓ dossier choisi"):"Aucun dossier choisi";
+}
+function syncExportUI(){
+  const cb=$("ask-export");if(cb)cb.checked=ASK_EXPORT;
+  const fb=$("folder-block");
+  if(fb)fb.classList.toggle("hide",!canDir);
+  showFolderName();
+}
+async function savePhoto(r){
+  if(!r||!r.img){$("msg").textContent=tr("photoErr");return}
+  // Si un dossier fixe est choisi (ordinateur), y écrire
+  if(folderHandle){
+    try{
+      await writeToFolder(folderHandle,r);
+      $("msg").textContent=LANG==="vi"?"Đã sao chép vào thư mục.":"Photo copiée dans le dossier choisi.";
+      return;
+    }catch(e){dbg("writeToFolder fail, fallback share: "+e)}
+  }
+  // iPhone / navigateur : menu Partager → Fichiers, iCloud, etc.
+  try{
+    await sendFile(dataToFile(r.img,photoName(r)));
+    $("msg").textContent=tr("photoOk");
+  }catch(e){
+    if(e&&(e.name==="AbortError"||e.code==="declined"))return;
+    $("msg").textContent=tr("photoErr");
+  }
+}
+function setHow(){$("how").textContent=tr(standalone()?"instDone":"instBody")}
+$("gear").onclick=()=>{setHow();syncExportUI();show("settings")};
+$("s-back").onclick=()=>show("home");
+const standalone=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){return false}};
+$("dsave").onclick=()=>savePhoto(current);
+$("bn-no").onclick=()=>{$("bn").classList.add("hide");savedRec=null};
+$("bn-yes").onclick=async()=>{
+  const r=savedRec;
+  $("bn").classList.add("hide");
+  if(r)await savePhoto(r);
+  savedRec=null;
+};
+$("ask-export").onchange=e=>{
+  ASK_EXPORT=!!e.target.checked;
+  try{localStorage.setItem("askExport",ASK_EXPORT?"1":"0")}catch(err){}
+};
+$("pick").onclick=async()=>{
+  if(!canDir){$("msg").textContent="Choix de dossier non disponible sur cet appareil. Utilisez « Choisir l’emplacement » après chaque facture.";return}
+  try{
+    const h=await window.showDirectoryPicker({mode:"readwrite"});
+    await cfgSet("dir",h);
+    folderHandle=h;
+    showFolderName();
+    $("msg").textContent="Dossier enregistré. Les nouvelles photos y seront aussi copiées.";
+  }catch(e){if(e&&e.name==="AbortError")return;$("msg").textContent=tr("photoErr")}
+};
+$("clear-folder").onclick=async()=>{
+  folderHandle=null;
+  try{await cfgSet("dir",null)}catch(e){}
+  showFolderName();
+  $("msg").textContent="Dossier retiré.";
+};
+loadFolder().catch(()=>{});
+$("bk").onclick=async()=>{
+  const items=await all();
+  if(!items.length){$("msg").textContent=tr("bkNone");return}
+  const data=JSON.stringify({app:"factures",version:1,exported:new Date().toISOString(),items:items.map(({id,...r})=>r)});
+  const name="Factures_sauvegarde_"+new Date().toISOString().slice(0,10)+".json";
+  try{
+    await sendFile(new File([data],name,{type:"application/json"}));
+    $("msg").textContent=tr("bkOk")
+  }catch(e){if(e&&(e.name==="AbortError"||e.code==="declined"))return;$("msg").textContent=tr("bkErr")}};
+$("rs").onclick=()=>$("rst").click();
+$("dl-app").onclick=async()=>{
+  try{
+    const html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+    const name="Dung_Factures_achats_taxis.html";
+    await sendFile(new File([html],name,{type:"text/html;charset=utf-8"}));
+    $("msg").textContent=LANG==="vi"?"Đã tải ứng dụng.":"Application téléchargée.";
+  }catch(e){if(e&&(e.name==="AbortError"||e.code==="declined"))return;$("msg").textContent=tr("bkErr")}
+};
+$("rst").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";if(!file)return;
+  try{
+    const d=JSON.parse(await file.text());
+    if(!d||d.app!=="factures"||!Array.isArray(d.items))throw 0;
+    const key=r=>[r.ts||"",r.date,r.amt,r.sup,(r.img||"").length].join("|");
+    const have=new Set((await all()).map(key));let n=0,m=0;
+    for(const r of d.items){
+      if(!r||!r.img||isNaN(r.amt)||!r.date){continue}
+      if(have.has(key(r))){m++;continue}
+      await add({sup:r.sup||"",date:r.date,amt:+r.amt,cat:CATS.includes(r.cat)?r.cat:"Autre",...(r.v10===undefined&&r.v20===undefined?{}:{v10:+r.v10||0,v20:+r.v20||0}),...(r.b20===undefined?{}:{b10:+r.b10||0,b20:+r.b20||0}),img:r.img,ts:r.ts});have.add(key(r));n++}
+    await render();$("msg").textContent=tr("rsOk").replace("{n}",n).replace("{m}",m)
+  }catch(err){$("msg").textContent=tr("rsBad")}};
+const nf=n=>n.toLocaleString(tr("loc"),{minimumFractionDigits:2,maximumFractionDigits:2});
+const mname=(y,i,sh)=>{const n=new Date(+y,i,1).toLocaleDateString(tr("loc"),{month:sh?"short":"long"});return n.charAt(0).toUpperCase()+n.slice(1)};
+async function repData(){
+  const y=$("r-year").value,items=(await all()).filter(i=>i.date.startsWith(y+"-"));
+  // amt = TTC ; on stocke ttc, a (TVA 10), b (TVA 20)
+  const m=Array.from({length:12},()=>({n:0,ttc:0,a:0,b:0}));
+  items.forEach(i=>{
+    const k=m[+i.date.slice(5,7)-1];
+    const v=vatOf(i);
+    k.n++;k.ttc+=i.amt;k.a+=v.a;k.b+=v.b;
+  });
+  return{y,items,m}}
+async function fillYears(){
+  const items=await all(),cur=String(new Date().getFullYear()),keep=$("r-year").value;
+  const ys=[...new Set(items.map(i=>i.date.slice(0,4)).concat(cur))].sort().reverse();
+  $("r-year").innerHTML="";ys.forEach(y=>{const o=document.createElement("option");o.value=o.textContent=y;$("r-year").append(o)});
+  $("r-year").value=ys.includes(keep)?keep:(ys.find(y=>items.some(i=>i.date.startsWith(y)))||cur)}
+async function renderReport(){
+  const{y,items,m}=await repData(),t=$("r-tab");t.innerHTML="";
+  $("r-sum").innerHTML="";
+  $("r-period").textContent="";
+  if(!items.length){$("r-msg").textContent=tr("repNone").replace("{y}",y);return}
+  $("r-msg").textContent="";
+  $("r-period").textContent=tr("period").replace(/\{y\}/g,y);
+  const mk=(tag,cells,cls)=>{const r=document.createElement("tr");if(cls)r.className=cls;cells.forEach(c=>{const e=document.createElement(tag);e.textContent=c;r.append(e)});return r};
+  const th=document.createElement("thead"),tb=document.createElement("tbody"),tf=document.createElement("tfoot");
+  th.append(mk("th",[tr("month"),tr("nb"),tr("ttc"),tr("vat10"),tr("vat20"),tr("ht")]));
+  const S={n:0,ttc:0,a:0,b:0};
+  m.forEach((k,i)=>{
+    if(!k.n)return;
+    S.n+=k.n;S.ttc+=k.ttc;S.a+=k.a;S.b+=k.b;
+    const ht=k.ttc-k.a-k.b;
+    tb.append(mk("td",[mname(y,i,false),String(k.n),nf(k.ttc)+" €",nf(k.a)+" €",nf(k.b)+" €",nf(ht)+" €"]));
+  });
+  tf.append(mk("td",[tr("totalRow"),String(S.n),nf(S.ttc)+" €",nf(S.a)+" €",nf(S.b)+" €",nf(S.ttc-S.a-S.b)+" €"]));
+  t.append(th,tb,tf);
+
+  // Résumé TVA (comme l'exemple joint)
+  const sum=document.createElement("table");
+  const sh=document.createElement("thead");
+  sh.append(mk("th",[tr("tauxTva"),tr("baseHt"),tr("mtTva"),tr("mtTtc")]));
+  const sb=document.createElement("tbody");
+  const htTot=S.ttc-S.a-S.b;
+  if(S.a>0.005){
+    // part TTC à 10 % ≈ a * 11 ; base HT 10 % = a * 10
+    const base10=r2(S.a*10), ttc10=r2(S.a*11);
+    sb.append(mk("td",["10,00 %",nf(base10)+" €",nf(S.a)+" €",nf(ttc10)+" €"]));
+  }
+  if(S.b>0.005){
+    const base20=r2(S.b*5), ttc20=r2(S.b*6);
+    sb.append(mk("td",["20,00 %",nf(base20)+" €",nf(S.b)+" €",nf(ttc20)+" €"]));
+  }
+  const sf=document.createElement("tfoot");
+  sf.append(mk("td",[tr("totalRow"),nf(htTot)+" €",nf(S.a+S.b)+" €",nf(S.ttc)+" €"]));
+  sum.append(sh,sb,sf);
+  $("r-sum").append(sum);
+}
+async function repCsv(){
+  const{y,items,m}=await repData();if(!items.length)return null;
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"',f=n=>n.toFixed(2),H=tr("csvHead");
+  const rows=[[tr("repTitle").replace("{y}",y)],[],[tr("month"),tr("nb"),tr("ttc"),tr("vat10"),tr("vat20"),tr("vatTot"),tr("ht")]];
+  const S={n:0,ttc:0,a:0,b:0};
+  m.forEach((k,i)=>{
+    if(!k.n)return;
+    S.n+=k.n;S.ttc+=k.ttc;S.a+=k.a;S.b+=k.b;
+    rows.push([mname(y,i),k.n,f(k.ttc),f(k.a),f(k.b),f(k.a+k.b),f(k.ttc-k.a-k.b)]);
+  });
+  rows.push([tr("totalRow"),S.n,f(S.ttc),f(S.a),f(S.b),f(S.a+S.b),f(S.ttc-S.a-S.b)],[],[H[0],H[1],H[2],tr("ttc"),tr("vat10"),tr("vat20"),tr("vatTot"),tr("ht")]);
+  items.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(i=>{
+    const{a,b}=vatOf(i);
+    rows.push([i.date,i.sup,tc(i.cat),f(i.amt),f(a),f(b),f(a+b),f(i.amt-a-b)]);
+  });
+  return{y,txt:rows.map(r=>r.map(q).join(";")).join("\n")}}
+$("rep-open").onclick=async()=>{await fillYears();await renderReport();show("report")};
+$("r-year").onchange=renderReport;
+$("r-back").onclick=()=>show("home");
+$("r-print").onclick=async()=>{
+  const y=$("r-year").value;
+  const tab=$("r-tab").innerHTML;
+  const sum=$("r-sum").innerHTML;
+  const period=$("r-period").textContent;
+  if(!tab||!$("r-tab").rows||$("r-tab").rows.length<2){
+    $("r-msg").textContent=tr("repNone").replace("{y}",y||"");
+    return;
+  }
+  const title=tr("repTitle").replace("{y}",y);
+  const html=`<!DOCTYPE html><html lang="${LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;font:14px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#16202e;background:#fff}
+h1{font-size:1.25rem;margin:0 0 4px;letter-spacing:-.02em}
+.period{color:#667085;margin:0 0 16px;font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums;margin-bottom:18px}
+th,td{padding:8px 6px;border:1px solid #333;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{background:#f0f2f5;font-weight:600}
+tfoot td{font-weight:700}
+.brand{font-size:.85rem;color:#667085;margin-bottom:12px}
+@media print{body{padding:12px} @page{margin:12mm}}
+</style></head><body>
+<div class="brand">Dũng Factures</div>
+<h1>${title}</h1>
+<p class="period">${period}</p>
+<table>${tab}</table>
+${sum?`<div>${sum}</div>`:""}
+<script>window.onload=function(){setTimeout(function(){try{window.print()}catch(e){}},300)}<\/script>
+</body></html>`;
+  try{
+    // 1) Essayer une nouvelle fenêtre (meilleur pour imprimer / enregistrer en PDF)
+    const w=window.open("","_blank");
+    if(w){
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+      $("r-msg").textContent=LANG==="vi"?"Cửa sổ in đã mở.":"Fenêtre d’impression ouverte.";
+      return;
+    }
+  }catch(e){}
+  // 2) Fallback : télécharger un fichier HTML imprimable
+  try{
+    await sendFile(new File([html],"Releve_annuel_"+y+".html",{type:"text/html;charset=utf-8"}));
+    $("r-msg").textContent=LANG==="vi"?"Đã tải file HTML. Mở rồi in / lưu PDF.":"Fichier HTML téléchargé. Ouvrez-le puis Imprimer → PDF.";
+  }catch(e){
+    if(e&&(e.name==="AbortError"||e.code==="declined"))return;
+    // 3) Dernier recours : print de la page actuelle
+    try{window.print()}catch(err){$("r-msg").textContent=tr("repErr")}
+  }
+};
+$("r-copy").onclick=async()=>{const c=await repCsv();if(!c)return;
+  try{await navigator.clipboard.writeText(c.txt);$("r-msg").textContent=tr("csvOk")}catch(e){$("r-msg").textContent=tr("csvNo")}};
+$("r-file").onclick=async()=>{const c=await repCsv();if(!c)return;
+  try{await sendFile(new File(["\uFEFF"+c.txt],"Releve_annuel_"+c.y+".csv",{type:"text/csv"}));$("r-msg").textContent=tr("repOk")}
+  catch(e){if(e&&(e.name==="AbortError"||e.code==="declined"))return;$("r-msg").textContent=tr("repErr")}};
+const r2=n=>Math.round(n*100)/100;
+const VAT={a:0,b:0};
+let VDET=false;try{VDET=localStorage.getItem("vdet")==="1"}catch(e){}
+function applyVdet(){$("vdet").checked=VDET;$("split").classList.toggle("hide",!VDET)}
+$("vdet").onchange=e=>{VDET=e.target.checked;try{localStorage.setItem("vdet",VDET?"1":"0")}catch(err){}applyVdet();render().catch(()=>{});if(!$("detail").classList.contains("hide")&&current)detail(current)};
+// Montant saisi = TTC. TVA extraite du TTC :
+// 10 % → TVA = TTC × 10/110 = TTC / 11
+// 20 % → TVA = TTC × 20/120 = TTC / 6
+// b10 / b20 = parts TTC à chaque taux
+const baseOf=i=>{
+  if(i.b10!==undefined||i.b20!==undefined)return{x:+i.b10||0,y:+i.b20||0};
+  if(i.v10===undefined&&i.v20===undefined)return{x:i.amt,y:0}; // ancien : on suppose TTC à 10 %
+  // reconstruire les parts TTC à partir des TVA stockées
+  return{x:r2((+i.v10||0)*11),y:r2((+i.v20||0)*6)};
+};
+const vatOf=i=>{const b=baseOf(i);return{a:r2(b.x/11),b:r2(b.y/6)}};
+const num=id=>parseFloat(String($(id).value||"").replace(",","."))||0;
+const fx=n=>n>0?r2(n).toFixed(2):"";
+function showVat(){
+  // f-b10 / f-b20 sont les montants TTC
+  VAT.a=r2(num("f-b10")/11);VAT.b=r2(num("f-b20")/6);
+  $("f-v10").textContent=eur(VAT.a);$("f-v20").textContent=eur(VAT.b);$("f-vt").textContent=eur(VAT.a+VAT.b);
+  $("f-hint").classList.toggle("hide",$("f-rate").value!=="mix")}
+const defRate=()=>{try{const r=localStorage.getItem("rate");return r==="20"||r==="mix"?r:"10"}catch(e){return"10"}};
+const setRate=(a,b)=>{$("f-rate").value=a>0&&b>0?"mix":b>0?"20":"10"};
+function splitBy(t){
+  const r=$("f-rate").value;
+  if(r==="10"){$("f-b10").value=fx(t);$("f-b20").value=""}
+  else if(r==="20"){$("f-b20").value=fx(t);$("f-b10").value=""}
+  else{const b=Math.min(num("f-b20"),t);$("f-b20").value=fx(b);$("f-b10").value=fx(t-b)}
+  showVat()}
+$("f-amt").addEventListener("input",()=>splitBy(Math.max(num("f-amt"),0)));
+$("f-rate").addEventListener("change",()=>{try{localStorage.setItem("rate",$("f-rate").value)}catch(e){}splitBy(Math.max(num("f-amt"),0))});
+function onB(id,other){
+  const t=Math.max(num("f-amt"),0);
+  if(t>0){const v=Math.min(Math.max(num(id),0),t);if(num(id)>t)$(id).value=fx(v);$(other).value=fx(t-v)}
+  if($("f-rate").value!=="mix")setRate(num("f-b10"),num("f-b20"));showVat()}
+$("f-b10").addEventListener("input",()=>onB("f-b10","f-b20"));
+$("f-b20").addEventListener("input",()=>onB("f-b20","f-b10"));
+function fillCats(){
+  const fc=$("f-cat"),fl=$("filter"),v1=fc.value,v2=fl.value;
+  fc.innerHTML="";fl.innerHTML="";
+  const o0=document.createElement("option");o0.value="";o0.textContent=tr("allCats");fl.append(o0);
+  CATS.forEach(c=>{[fc,fl].forEach(sel=>{const o=document.createElement("option");o.value=c;o.textContent=tc(c);sel.append(o)})});
+  fc.value=v1||CATS[0];fl.value=v2}
+function applyLang(){
+  document.documentElement.lang=LANG;document.title=tr("title");$("lang").value=LANG;
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=tr(e.dataset.i));
+  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=tr(e.dataset.p));
+  fillCats();setHow();showVat();applyVdet();$("msg").textContent="";
+  if(!$("detail").classList.contains("hide")&&current){const c=$("d-confirm").classList.contains("hide");detail(current);if(!c)$("d-confirm").classList.remove("hide")}
+  if(!$("report").classList.contains("hide"))fillYears().then(renderReport).catch(()=>{});
+  if(db||mode!=="mem"||true)render().catch(()=>{})}
+$("lang").onchange=e=>{LANG=e.target.value;try{localStorage.setItem("lang",LANG)}catch(err){}applyLang()};
+applyLang();
+(async()=>{
+  try{db=await openDB();await req(db.transaction("inv").objectStore("inv").count());mode="idb"}
+  catch(e){try{localStorage.setItem("t","1");localStorage.removeItem("t");mode="ls"}catch(e2){mode="mem"}}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  dbg("démarrage, stockage="+mode+(location.protocol?" / "+location.protocol:""));
+  if(mode==="mem")$("msg").textContent=tr("noStore");
+  try{await render()}catch(e){$("msg").textContent=tr("errRead")}
+})();
+</script>
+
+</body>
+</html>
